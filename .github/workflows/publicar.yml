@@ -1,0 +1,124 @@
+# Valida los datos, prueba la página y publica VitaSympo en GitHub Pages.
+# Si algo falla, NO se publica: queda en línea la última versión buena.
+# Requisito (una sola vez): Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Validar y publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 11 * * *" # todos los días 7:30 (Bolivia), después de la actualización diaria
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    name: Validar, probar y armar el sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validar datos.json (bloquea la publicación si hay errores)
+        run: |
+          antes=""
+          if git show HEAD~1:datos.json > /tmp/antes.json 2>/dev/null; then antes="--antes=/tmp/antes.json"; fi
+          node scripts/validar.mjs $antes | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pruebas del validador
+        run: node --test tests/*.test.mjs
+
+      - name: Revisar enlaces (solo en la revisión diaria o manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          node scripts/revisar-enlaces.mjs --salida=informe
+          cat informe.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Armar el sitio (_site)
+        run: node scripts/construir.mjs --informe=informe.json
+
+      - name: Prueba de la página en un navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tests/pagina.cjs _site
+
+      - name: Guardar el informe diario
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe
+          path: informe.md
+          retention-days: 30
+
+      - name: Preparar el sitio para GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    name: Publicar en GitHub Pages
+    needs: revisar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
+
+  informe:
+    name: Publicar el informe de errores
+    needs: revisar
+    if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: informe
+      - name: Crear o actualizar el aviso "Informe diario de VitaSympo"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULTADO: ${{ needs.revisar.result }}
+          EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Informe diario de VitaSympo"
+          if [ ! -f informe.md ]; then
+            printf '## Informe diario de VitaSympo\n\n' > informe.md
+          fi
+          if [ "$RESULTADO" != "success" ]; then
+            printf '\n### ❌ La revisión o la publicación falló\nLa página sigue mostrando la última versión buena. Detalle: %s\n' "$EJECUCION" >> informe.md
+          fi
+          printf '\n---\nEjecución: %s\n' "$EJECUCION" >> informe.md
+          problemas=0
+          if [ "$RESULTADO" != "success" ] || grep -qE '❌ [1-9]|⚠️ hace' informe.md; then problemas=1; fi
+          numero=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ "$problemas" = "1" ]; then
+            if [ -n "$numero" ]; then gh issue edit "$numero" --body-file informe.md && gh issue comment "$numero" --body "Informe actualizado: $EJECUCION";
+            else gh issue create --title "$titulo" --body-file informe.md; fi
+          elif [ -n "$numero" ]; then
+            gh issue comment "$numero" --body "✅ Todo en orden en la revisión de hoy: $EJECUCION" && gh issue close "$numero"
+          fi
