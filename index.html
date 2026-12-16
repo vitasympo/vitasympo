@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitaSympo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for health professionals: clear, quick to scan, trustworthy
+   IDEA a congress programme booklet crossed with a world route map
+   PICTURE world map that zooms to the chosen region, each host city an ember dot sized by its number of congresses
+   COLOUR deep sapphire band (main), pearl white page (secondary), ember orange accent for dates, dots and buttons
+   TYPE Figtree 800 for titles and dates, Figtree for text
+   LAYOUT laptop: title, profession chips, filters and next event left, map right; list below with hanging dates. Phone: title, map, filters, list */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#081833);--ink:light-dark(#0d1f3c,#f3efe6);--mut:light-dark(#4f5d72,#a8b6cc);--line:light-dark(#e3ddd0,#1e3560);--deep:light-dark(#0e3a7a,#0a2a5c);--deepink:#f7f4ec;--coral:#e2571e;--btn:#c94a12;--sky:light-dark(#0e3a7a,#9cc0f5);--chip:light-dark(#fffdf8,#0e2448)}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--hov:light-dark(#efe9dc,#123063);interpolate-size:allow-keywords}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scrollbar-color:light-dark(#b9b2a3,#2c4a7c) transparent;-webkit-tap-highlight-color:transparent}
+::selection{background:#e2571e;color:#fff}
+input,textarea{caret-color:var(--coral)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky);text-underline-offset:.2em;text-decoration-thickness:1px}
+.dt,.big,.stats b,.when,.count,.profs small,.src{font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:radial-gradient(70% 90% at 88% -10%,#ffffff12,transparent 70%),var(--deep);color:var(--deepink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.brand{margin:0 0 10px;font-weight:800;font-size:22px;letter-spacing:-.01em;color:#f7f4ec}
+.brand span{color:var(--coral)}
+.cal{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.go,.cal,.pill,.vtog,.profs button,.regions button{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.go:active,.cal:active,.pill:active,.vtog:active,.profs button:active,.regions button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.cal:hover,.pill:hover,.vtog:hover{border-color:var(--coral)}.go:hover{background:#ad3e0c}.regions button:hover{border-color:#8fb0e0}.filters input:hover,.filters select:hover{border-color:light-dark(#c9c0ad,#33558f)}}
+.lead{margin:0 0 24px;color:#d6e0f0;max-width:36em;text-wrap:pretty}
+.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:#d6e0f0}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;margin-bottom:16px}
+.top select,.filters select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238fa3c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px!important}
+.top select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #4a72b0;background-color:#0b2f66;color:#fff;transition:border-color 160ms ease}
+.top select:hover{border-color:#8fb0e0}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,.dot:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.profs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.profs button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #4a72b0;background:transparent;color:#e3eaf6;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.profs button:hover{border-color:#fff}}
+.profs button[aria-pressed=true]{background:#f7f4ec;color:#0e3a7a;border-color:#f7f4ec;font-weight:600}
+.profs small{opacity:.75}
+.next{border-top:1px solid #3a63a3;padding-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.next b{display:block}
+.big{font-weight:800;font-size:clamp(32px,4vw,44px);line-height:1;color:var(--coral);white-space:nowrap}
+.next p{margin:2px 0 0;color:#d6e0f0;font-size:15px}
+.mapcol{display:flex;flex-direction:column;gap:10px}
+.regions{display:flex;flex-wrap:wrap;gap:6px}
+.regions button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #3a63a3;background:#0b2f66;color:#e3eaf6;cursor:pointer}
+.regions button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:600}
+.mapbox{position:relative;flex:1;min-height:380px;border-radius:16px;background:#0a2c60;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1a,0 24px 48px -24px #020c1f99}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.dot{cursor:pointer}
+.dot circle{transition:fill 160ms ease,transform 200ms var(--ease-out);transform-box:fill-box;transform-origin:center}
+.dot.on circle{fill:#fff}
+@media(hover:hover) and (pointer:fine){.dot:hover circle{fill:#fff;transform:scale(1.2)}}
+.legend{font-size:13px;color:#c3d2ea;margin:0}
+.tip{position:absolute;pointer-events:none;background:#f7f4ec;color:#0d1f3c;font-size:14px;padding:6px 10px;border-radius:8px;box-shadow:0 8px 24px -8px #020c1fa6;font-weight:500;white-space:nowrap;display:none;z-index:2}
+.stats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 16px;padding:0;list-style:none;color:#d6e0f0;font-size:15px}
+.stats b{color:#fff;font-size:20px;font-weight:800;margin-right:4px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3;padding-top:10px}
+nav.tabs a{font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:var(--mut);padding:10px 0;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color 160ms ease,border-color 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){nav.tabs a:hover{color:var(--ink)}}
+nav.tabs a.on{color:var(--ink);border-color:var(--coral)}
+nav.tabs .count{margin-left:auto;font-size:15px;color:var(--mut)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.filters input,.filters select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background-color:var(--chip);color:var(--ink);flex:1 1 180px;transition:border-color 160ms ease}
+.filters input::placeholder{color:var(--mut)}
+.filters input{flex:2 1 240px}
+.vtog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:600;flex:0 0 auto}
+.vtog input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--coral);margin:0}
+.pill{font:inherit;font-size:14px;min-height:44px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.list{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:6px 28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.dt{font-weight:800;line-height:1.05}
+.dt .d{font-size:30px;letter-spacing:-.02em;white-space:nowrap;color:var(--coral)}
+.dt .m{font-size:15px;color:var(--mut);white-space:nowrap}
+.ev h3{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:800;letter-spacing:-.01em;text-wrap:balance;max-width:44em}
+.meta{color:var(--mut);font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{font-size:13px;line-height:1.5;padding:2px 10px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mut)}
+.tag.p{background:color-mix(in srgb,var(--sky) 9%,transparent);border-color:color-mix(in srgb,var(--sky) 35%,transparent);color:var(--sky);font-weight:600}
+.tag.v{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+.side{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:11.5rem}
+.side .go,.side .cal{align-self:stretch;justify-content:center}
+.side .src+.go{margin-top:6px}
+.ev>.side{grid-column:3;grid-row:1/3}
+.when{font-size:14px;font-weight:600;white-space:nowrap}
+.go svg{flex:none}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-shadow:0 1px 2px #5a1f0533;padding:6px 16px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:var(--mut)}
+.media{grid-column:2/4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.mcol{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mcol h4{margin:0 0 8px;font-size:15px;letter-spacing:-.005em}
+.mcol ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mcol li{font-size:15px;line-height:1.35}
+.mcol li small{display:block;color:var(--mut);font-size:13px}
+.vid{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.play{flex:none;width:34px;height:24px;border-radius:6px;background:var(--coral);position:relative;margin-top:2px}
+.play::after{content:"";position:absolute;left:13px;top:6px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vid span{text-decoration:underline;text-decoration-color:var(--line);transition:text-decoration-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.vid:hover span{text-decoration-color:var(--coral)}}
+.none{color:var(--mut);font-size:14px;margin:0}
+.ej{margin:0 0 8px;padding-left:18px;font-size:15px;line-height:1.4}
+.ej li{margin:2px 0}
+.tmr{grid-column:2;grid-row:2;margin-top:2px;align-self:start}
+.tmr summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--sky);min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+.tmr summary::-webkit-details-marker{display:none}
+.tmr summary::before{content:"";width:0;height:0;border-left:7px solid var(--coral);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform 200ms var(--ease-out)}
+.tmr[open] summary::before{transform:rotate(90deg)}
+.tmr::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size 240ms var(--ease-out),opacity 200ms ease,content-visibility 240ms allow-discrete}
+.tmr[open]::details-content{block-size:auto;opacity:1}
+.tmr .box{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px;max-width:760px}
+.empty{padding:40px 0;color:var(--mut);font-size:17px}
+.about{background:var(--chip);border-top:1px solid var(--line)}
+.legal{border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.6;padding:20px max(5vw,16px) 28px;text-align:center}.legal p{max-width:820px;margin:0 auto}
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.about h2{font-size:20px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.about p{margin:0;color:var(--mut);text-wrap:pretty}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}.mapcol{order:-1}.mapbox{min-height:300px}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tmr{grid-column:1/3}.ctl{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:5.6em minmax(0,1fr)}.side{grid-column:1/3;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left}.media{grid-column:1/3;grid-template-columns:minmax(0,1fr)}.dt .d{font-size:24px}nav.tabs a{font-size:18px}nav.tabs .count{width:100%;margin:0 0 6px}.mapbox{min-height:240px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-property:color,background-color,border-color,opacity!important}.go:active,.cal:active,.pill:active,.vtog:active,.profs button:active,.regions button:active{transform:none}}
+@media(max-width:600px){.ev>.side{grid-column:1/3;grid-row:auto}.ev>.tmr{grid-row:auto}.side{min-width:0}.side .go,.side .cal{align-self:auto}.side .src+.go{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <p class="brand">Vita<span>Sympo</span></p>
+   <h1>Congresos de salud en Latinoamérica y el mundo</h1>
+   <p class="lead">Encuentra los próximos congresos de tu profesión y especialidad cerca de ti, revisa su temario, entra a la página oficial y revive en video lo que se compartió en los anteriores.</p>
+   <span class="lbl" id="plbl">Profesión</span>
+   <ul class="profs" id="profs" aria-labelledby="plbl"></ul>
+   <div class="ctl">
+    <div><label class="lbl" for="city">Estoy en</label><select id="city"></select></div>
+    <div><label class="lbl" for="esp">Especialidad o área</label><select id="esp"></select></div>
+   </div>
+   <ul class="stats" id="stats"></ul>
+   <div class="next" id="next"></div>
+  </div>
+  <div class="mapcol">
+   <div class="regions" id="regions" role="group" aria-label="Región del mapa"></div>
+   <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Mapa de ciudades con congresos próximos"></svg><div class="tip" id="tip"></div></div>
+   <p class="legend">Cada punto es una ciudad con congresos próximos, más grande cuantos más hay. Toca uno para ver solo ese país.</p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <nav class="tabs" aria-label="Vistas"><a href="#proximos" id="t-prox">Próximos</a><a href="#pasados" id="t-pas">Pasados y grabaciones</a><span class="count" id="count"></span></nav>
+  <div class="filters">
+   <input type="search" id="q" placeholder="Buscar por nombre, sociedad o ciudad" aria-label="Buscar">
+   <select id="pais" aria-label="País"></select>
+   <select id="sort" aria-label="Ordenar"><option value="fecha">Ordenar por fecha</option><option value="dist">Ordenar por cercanía</option><option value="video">Con video primero</option></select>
+   <label class="vtog" for="vid"><input type="checkbox" id="vid"> Solo con video</label>
+   <button class="pill" id="reset" type="button">Limpiar filtros</button>
+  </div>
+  <ul class="list" id="list"></ul>
+  <p class="note">Datos revisados a diario (última actualización: <span id="upd"></span>) desde páginas oficiales y calendarios públicos, enlazados en cada evento como “fuente”. Fechas y sedes pueden cambiar: confirma siempre en el sitio oficial. Los videos son públicos en YouTube, publicados por los organizadores o por instituciones participantes, y se abren en una pestaña nueva. El temario muestra los ejes publicados por cada organizador; si aún no existe, se indica. Mapa: Natural Earth vía world-atlas (© Mike Bostock, licencia ISC).</p>
+ </div>
+</main>
+
+<section class="band about">
+ <div class="wrap">
+  <div><h2>Solo datos con fuente</h2><p>Cada congreso enlaza su sitio oficial y el calendario donde se verificó. No se publica ningún evento sin una fuente que se pueda revisar.</p></div>
+  <div><h2>Temario, videos y artículos</h2><p>Cada congreso muestra sus ejes temáticos y el enlace al programa oficial cuando el organizador ya lo publicó. De los pasados se enlaza solo el material abierto; las grabaciones privadas requieren acuerdo con cada organizador.</p></div>
+  <div><h2>Ocho profesiones, seis regiones</h2><p>Medicina, odontología, enfermería, tecnología médica, obstetricia, kinesiología y fisioterapia, biología y nutrición, en Latinoamérica, Norteamérica, Europa, Asia, África y Oceanía.</p></div>
+ </div>
+</section>
+<footer class="legal"><p>VitaSympo es un directorio informativo e independiente: reúne información pública sobre congresos y enlaza siempre a la fuente oficial. No está afiliado a los organizadores ni gestiona inscripciones, y su contenido no es consejo médico. <a href="terminos.html">Términos, aviso legal y privacidad</a> · <a href="terminos.html#retiro">Pedir corrección o retiro</a></p></footer>
+
+<script src="datos.js"></script>
+<script>
+{
+const C=window.VS.ciudades; // ciudad: [lat,lng,país]
+const RG=window.VS.regiones;
+const region=p=>RG[p]||"Latinoamérica";
+const VB={"Mundo":[-170,-75,345,135],"Latinoamérica":[-120,-34,90,92],"Norteamérica":[-135,-63,85,45],"Europa":[-14,-66,52,32],"Asia":[60,-58,95,62],"África":[-22,-40,78,78],"Oceanía":[108,6,74,46]};
+
+const PROFS=[["","Todas"],["med","Medicina"],["odo","Odontología"],["enf","Enfermería"],["tm","Tecnología médica"],["obs","Obstetricia"],["kin","Kinesiología y fisioterapia"],["bio","Biología"],["nut","Nutrición"]];
+const PN=Object.fromEntries(PROFS);
+const BIP="https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-medicos-2027",CAREM="https://carem360.com/congreso/calendario-2027",DMC="https://www.dmccongresos.com/event-list",ACP="https://www.acponline.org/about-acp/acp-global-engagement/future-worldwide-meetingsevents-internal-medicine-societies-around-the-world",IM="https://www.intramed.net/content/",SYE="https://saludyenfermeria.org/eventos/",SAB="https://www.sabbaticalhomes.com/blog/medicine-life-sciences-conference-calendar";
+const yt=(id,t,c)=>({id,t,c});
+const E=window.VS.congresos.map((x,i)=>({...x,i,p:x.p||["med"],pais:C[x.c][2],rg:region(C[x.c][2]),lat:C[x.c][0],lng:C[x.c][1],v:x.v||[],r:x.r||[]}));
+
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const days=s=>Math.round((pd(s)-today)/864e5);
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(x)))};
+const rng=e=>{const A=pd(e.a),B=pd(e.b);return A.getMonth()==B.getMonth()?`${A.getDate()}–${B.getDate()}`:`${A.getDate()} ${MES[A.getMonth()]}–${B.getDate()}`};
+const store={get(k,d){try{return localStorage.getItem("crs-"+k)??d}catch(_){return d}},set(k,v){try{localStorage.setItem("crs-"+k,v)}catch(_){}}};
+const isPast=e=>pd(e.b)<today;
+
+const S={view:"proximos",prof:store.get("prof",""),city:store.get("city","Lima"),esp:store.get("esp",""),rg:store.get("rg","Mundo"),pais:"",q:"",sort:store.get("sort","fecha"),vid:false};
+if(!Object.prototype.hasOwnProperty.call(PN,S.prof))S.prof="";if(!C[S.city])S.city="Lima";if(!VB[S.rg])S.rg="Mundo";
+
+const byProf=e=>!S.prof||e.p.includes(S.prof);
+const byRg=e=>S.rg==="Mundo"||e.rg===S.rg;
+const dist=e=>km(C[S.city][0],C[S.city][1],e.lat,e.lng);
+const match=e=>byProf(e)&&byRg(e)&&(!S.esp||e.e.includes(S.esp))&&(!S.pais||e.pais===S.pais)&&(!S.vid||e.v.length>0)&&(!S.q||norm(e.n+" "+e.o+" "+e.c+" "+e.pais).includes(S.q));
+
+function fillProfs(){
+ $("profs").innerHTML=PROFS.map(([k,l])=>{const n=E.filter(e=>!k||e.p.includes(k)).length;return `<li><button type="button" data-k="${k}" aria-pressed="${k===S.prof}">${l} <small>${n}</small></button></li>`}).join("");
+}
+function fillEsp(){
+ const list=[...new Set(E.filter(byProf).flatMap(e=>e.e))].sort((a,b)=>a.localeCompare(b,"es"));
+ if(!list.includes(S.esp))S.esp="";
+ $("esp").innerHTML=`<option value="">Todas las áreas</option>`+list.map(s=>`<option>${esc(s)}</option>`).join("");$("esp").value=S.esp;
+}
+function fillPais(){
+ const list=[...new Set(E.filter(e=>byProf(e)&&byRg(e)).map(e=>e.pais))].sort((a,b)=>a.localeCompare(b,"es"));
+ if(!list.includes(S.pais))S.pais="";
+ $("pais").innerHTML=`<option value="">${S.rg==="Mundo"?"Todos los países":"Todos los países de "+S.rg}</option>`+list.map(s=>`<option>${esc(s)}</option>`).join("");$("pais").value=S.pais;
+}
+$("regions").innerHTML=Object.keys(VB).map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===S.rg}">${r==="Mundo"?"Todo el mundo":r}</button>`).join("");
+const cities=Object.keys(C).sort((a,b)=>region(C[a][2]).localeCompare(region(C[b][2]),"es")||C[a][2].localeCompare(C[b][2],"es")||a.localeCompare(b,"es"));
+let og="";$("city").innerHTML=cities.map(c=>{let h="";const g=C[c][2];if(g!==og){h=(og?"</optgroup>":"")+`<optgroup label="${g}">`;og=g}return h+`<option>${c}</option>`}).join("")+"</optgroup>";
+$("city").value=S.city;$("sort").value=S.sort;
+
+function temario(e){
+ const t=e.tm;if(!t)return `<p class="none">El organizador aún no publica el temario. Revisa el sitio oficial más cerca de la fecha.</p>`;
+ return (t.ej&&t.ej.length?`<ul class="ej">${t.ej.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(t.u?`<a href="${esc(t.u)}" target="_blank" rel="noopener">${esc(t.l||"Ver programa oficial")}</a>`:`<p class="none">Programa detallado aún no publicado.</p>`);
+}
+const gd=s=>s.replace(/-/g,"");
+const nextDay=s=>{const d=pd(s);d.setDate(d.getDate()+1);return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
+const gcal=e=>"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:e.n,dates:gd(e.a)+"/"+nextDay(e.b),location:e.c+", "+e.pais,details:`Organiza: ${e.o}\nSitio oficial: ${e.w}\nVisto en VitaSympo`}).toString();
+function card(e){
+ const A=pd(e.a),past=isPast(e),d=days(e.a),k=dist(e);
+ const when=past?`Fue en ${MES[A.getMonth()]} ${A.getFullYear()}`:(d<=0?"En curso":d===1?"Mañana":`En ${d.toLocaleString("es")} días`);
+ const vids=e.v.map(v=>`<li><a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><i class="play" aria-hidden="true"></i><span>${esc(v.t)}<small>${esc(v.c)} · YouTube</small></span></a></li>`).join("");
+ const arts=e.r.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><small>${esc(r.s)}</small></li>`).join("");
+ const media=past?`<div class="media">
+  <div class="mcol"><h4>Videos</h4>${vids?`<ul>${vids}</ul>`:`<p class="none">Sin video público todavía.</p>`}</div>
+  <div class="mcol"><h4>Artículos</h4>${arts?`<ul>${arts}</ul>`:`<p class="none">Sin artículos enlazados todavía.</p>`}</div>
+  <div class="mcol"><h4>Temario</h4>${temario(e)}</div></div>`:`<details class="tmr"><summary>Temario${e.tm&&e.tm.u?" y programa":""}</summary><div class="box">${temario(e)}</div></details>`;
+ return `<li class="ev">
+  <div class="dt"><div class="d">${rng(e)}</div><div class="m">${MES[pd(e.b).getMonth()]} ${pd(e.b).getFullYear()}</div></div>
+  <div><h3>${esc(e.n)}</h3><p class="meta">${esc(e.c)}, ${esc(e.pais)} · ${esc(e.o)}</p>
+   <div class="tags">${e.v.length?`<span class="tag v">${e.v.length===1?"1 video":e.v.length+" videos"}</span>`:""}${e.p.map(p=>`<span class="tag p">${PN[p]}</span>`).join("")}${e.e.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}${e.x?`<span class="tag">${esc(e.x)}</span>`:""}</div></div>
+  <div class="side"><span class="when">${when}</span><span class="src">${k<15?"En tu ciudad":"A "+k.toLocaleString("es")+" km de "+esc(S.city)}</span><a class="go" href="${esc(e.w)}" target="_blank" rel="noopener">Sitio oficial<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>${past?"":`<a class="cal" href="${esc(gcal(e))}" target="_blank" rel="noopener" aria-label="Añadir ${esc(e.n)} a Google Calendar">+ Google Calendar</a>`}<span class="src"><a href="${esc(e.f)}" target="_blank" rel="noopener">fuente</a></span></div>
+  ${media}</li>`;
+}
+
+function render(){
+ const past=S.view==="pasados";
+ $("t-prox").classList.toggle("on",!past);$("t-pas").classList.toggle("on",past);
+ $("t-prox").setAttribute("aria-current",past?"false":"page");$("t-pas").setAttribute("aria-current",past?"page":"false");
+ document.querySelectorAll("#profs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===S.prof));
+ document.querySelectorAll("#regions button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===S.rg));
+ let L=E.filter(e=>isPast(e)===past&&match(e));
+ const byDate=past?(a,b)=>b.a.localeCompare(a.a):(a,b)=>a.a.localeCompare(b.a);
+ L.sort(S.sort==="dist"?(a,b)=>dist(a)-dist(b)||byDate(a,b):S.sort==="video"?(a,b)=>b.v.length-a.v.length||byDate(a,b):byDate);
+ const nv=L.filter(e=>e.v.length).length;
+ $("count").textContent=`${L.length} ${L.length===1?"congreso":"congresos"}${S.pais?" en "+S.pais:S.rg!=="Mundo"?" en "+S.rg:""} · ${nv} con video`;
+ const hint=!past&&S.vid?"Los videos aparecen cuando el congreso ya se realizó. Mira la pestaña “Pasados y grabaciones”.":"Prueba con otra área, otra región o todos los países.";
+ $("list").innerHTML=L.length?L.map(card).join(""):`<li class="empty">No hay congresos con estos filtros. ${hint}</li>`;
+ const P=E.filter(byProf),up=P.filter(e=>!isPast(e));
+ $("stats").innerHTML=`<li><b>${up.length}</b>próximos</li><li><b>${new Set(P.map(e=>e.pais)).size}</b>países</li><li><b>${P.filter(e=>e.v.length).length}</b>con video</li>`;
+ const cand=up.filter(e=>(!S.esp||e.e.includes(S.esp))).sort((a,b)=>a.a.localeCompare(b.a));
+ const near=cand.filter(e=>dist(e)<1500);const n=near[0]||cand[0];
+ $("next").innerHTML=n?`<div class="big">${rng(n)} ${MES[pd(n.b).getMonth()]}</div><div><b>${esc(n.n)}</b><p>${esc(n.c)}, ${esc(n.pais)} · ${near[0]?"el más próximo cerca de "+esc(S.city):"el más próximo para tu selección"}. <a href="${esc(n.w)}" target="_blank" rel="noopener" style="color:#ffd2b8">Sitio oficial</a></p></div>`:`<p>No hay congresos próximos para esta selección.</p>`;
+ draw();
+}
+
+// mapa
+let LAND="",LANDS="";
+// trazo sin las uniones que cruzan el antimeridiano (Fiyi, Chukotka)
+const unwrap=d=>{let px=null;return d.replace(/([ML])\s*(-?[\d.]+)[ ,]+(-?[\d.]+)|Z/g,(m,c,x,y)=>{if(!c){px=null;return m}x=+x;const cmd=c==="L"&&px!==null&&Math.abs(x-px)>90?"M":c;px=x;return cmd+x+" "+y})};
+const svg=$("map"),tip=$("tip"),box=$("mapbox");
+let VBNOW=null,VBRAF=0;const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function zoomTo(v){
+ cancelAnimationFrame(VBRAF);
+ const from=VBNOW;const same=from&&from.every((n,i)=>Math.abs(n-v[i])<1e-6);
+ if(!from||same||RM.matches){VBNOW=v.slice();svg.setAttribute("viewBox",v.join(" "));return}
+ const t0=performance.now(),D=560,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=now=>{const t=Math.min(1,(now-t0)/D),k=ease(t);VBNOW=from.map((n,i)=>n+(v[i]-n)*k);svg.setAttribute("viewBox",VBNOW.join(" "));if(t<1)VBRAF=requestAnimationFrame(step)};
+ VBRAF=requestAnimationFrame(step);
+}
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const v=VB[S.rg];svg.setAttribute("preserveAspectRatio","xMidYMid meet");zoomTo(v);
+ const k=Math.min(W/v[2],H/v[3]);const px=n=>(n/k).toFixed(3);
+ const up=E.filter(e=>!isPast(e)&&byProf(e)&&(!S.esp||e.e.includes(S.esp)));
+ const by={};up.forEach(e=>{(by[e.c]=by[e.c]||[]).push(e)});
+ const me=C[S.city];
+ let h="";
+ for(let x=-150;x<=150;x+=30)h+=`<line x1="${x}" y1="-75" x2="${x}" y2="75" stroke="#8fb0e0" stroke-opacity=".09" stroke-width="${px(1)}"/>`;
+ for(let y=-60;y<=60;y+=30)h+=`<line x1="-180" y1="${y}" x2="180" y2="${y}" stroke="#8fb0e0" stroke-opacity="${y?.09:.16}" stroke-width="${px(1)}"/>`;
+ if(LAND)h+=`<g><path d="${LANDS}" transform="translate(${px(4)},${px(5)})" fill="#051a3d" opacity=".65"/><path d="${LANDS}" fill="#245aa6"/><path d="${LANDS}" fill="none" stroke="#8fb0e0" stroke-width="${px(1)}" stroke-linejoin="round"/></g>`;
+ h+=`<circle cx="${me[1]}" cy="${-me[0]}" r="${px(9)}" fill="none" stroke="#fff" stroke-width="${px(2)}"/><circle cx="${me[1]}" cy="${-me[0]}" r="${px(3)}" fill="#fff"/>`;
+ h+=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([c,l])=>{const r=4+Math.sqrt(l.length)*3.4;const on=S.pais===C[c][2];
+  return `<g class="dot${on?" on":""}" data-c="${esc(c)}" tabindex="0" role="button" aria-label="${esc(c)}: ${l.length} congresos"><circle cx="${C[c][1]}" cy="${-C[c][0]}" r="${px(r)}" fill="#f0692a" stroke="#0a2c60" stroke-width="${px(1.5)}"/></g>`}).join("");
+ h+=`<text x="${me[1]+12/k}" y="${-me[0]+5/k}" fill="#fff" font-size="${px(14)}" font-weight="600" style="paint-order:stroke;stroke:#0a2c60;stroke-width:${px(4)}px">${esc(S.city)}</text>`;
+ svg.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+fetch("land.txt").then(r=>r.ok?r.text():"").then(t=>{if(/^[MLZ0-9 .\-]*$/.test(t)){LAND=t;LANDS=unwrap(t);draw()}}).catch(()=>{});
+
+const pick=c=>{const p=C[c][2];S.pais=S.pais===p?"":p;$("pais").value=S.pais;if(S.view!=="proximos")location.hash="proximos";render();document.querySelector("nav.tabs").scrollIntoView({behavior:"smooth"})};
+svg.addEventListener("click",ev=>{const g=ev.target.closest(".dot");if(g)pick(g.dataset.c)});
+svg.addEventListener("keydown",ev=>{const g=ev.target.closest(".dot");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();pick(g.dataset.c)}});
+svg.addEventListener("mousemove",ev=>{const g=ev.target.closest(".dot");if(!g){tip.style.display="none";return}const c=g.dataset.c;const n=E.filter(e=>!isPast(e)&&e.c===c&&byProf(e)&&(!S.esp||e.e.includes(S.esp))).length;tip.textContent=`${c}, ${C[c][2]} · ${n} ${n===1?"congreso":"congresos"}`;const b=box.getBoundingClientRect();tip.style.display="block";tip.style.left=Math.max(0,Math.min(ev.clientX-b.left+12,b.width-tip.offsetWidth))+"px";tip.style.top=Math.max(0,ev.clientY-b.top-34)+"px"});
+svg.addEventListener("mouseleave",()=>tip.style.display="none");
+
+$("profs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.prof=b.dataset.k;store.set("prof",S.prof);fillEsp();fillPais();store.set("esp",S.esp);render()});
+$("regions").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.rg=b.dataset.r;store.set("rg",S.rg);fillPais();render()});
+$("city").addEventListener("change",e=>{S.city=e.target.value;store.set("city",S.city);render()});
+$("esp").addEventListener("change",e=>{S.esp=e.target.value;store.set("esp",S.esp);render()});
+$("pais").addEventListener("change",e=>{S.pais=e.target.value;render()});
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;store.set("sort",S.sort);render()});
+$("vid").addEventListener("change",e=>{S.vid=e.target.checked;render()});
+$("q").addEventListener("input",e=>{S.q=norm(e.target.value.trim());render()});
+$("reset").addEventListener("click",()=>{S.esp="";S.pais="";S.q="";S.vid=false;S.rg="Mundo";$("q").value="";$("vid").checked=false;store.set("esp","");store.set("rg","Mundo");fillEsp();fillPais();render()});
+const route=()=>{S.view=location.hash==="#pasados"?"pasados":"proximos";render()};
+window.addEventListener("hashchange",route);
+{const[y,m,d]=window.VS.actualizado.split("-").map(Number);$("upd").textContent=new Date(y,m-1,d).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}
+fillProfs();fillEsp();fillPais();route();
+}
+</script>
+</body>
+</html>
