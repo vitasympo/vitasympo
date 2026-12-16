@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://*.sibforms.com; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://*.sibforms.com; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VitaSympo</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,8 +15,11 @@
 <meta property="og:description" content="Próximos congresos por profesión y especialidad, con enlace oficial y videos de ediciones anteriores. Gratis.">
 <meta property="og:image" content="https://vitasympo.github.io/vitasympo/icon-512.png">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://vitasympo.github.io/vitasympo/">
+<link rel="canonical" href="https://vitasympo.github.io/vitasympo/">
+<link rel="alternate" type="text/calendar" title="Calendario de congresos (iCalendar)" href="calendario.ics">
+<link rel="preload" href="fuentes/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
 /* VOICE everyday tool for health professionals: clear, quick to scan, trustworthy
    IDEA a congress programme booklet crossed with a world route map
@@ -133,6 +136,12 @@ nav.tabs .count{margin-left:auto;font-size:15px;color:var(--mut)}
 .empty{padding:40px 0;color:var(--mut);font-size:17px}
 .about{background:var(--chip);border-top:1px solid var(--line)}
 .news .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}.news h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}.news p{color:var(--mut);margin:0}.news iframe{width:100%;height:820px;border:0;border-radius:14px;background:#fff}@media(max-width:760px){.news .wrap{grid-template-columns:1fr}}
+.skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--coral);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:8px}
+.calm{position:relative;align-self:stretch}.calm summary{list-style:none;cursor:pointer;justify-content:center}.calm summary::-webkit-details-marker{display:none}
+.calmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:4;display:grid;min-width:13rem;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 28px -12px #020c1f66}
+.calmenu a,.calmenu button{display:block;text-align:left;font:inherit;font-size:14px;padding:8px 10px;border-radius:6px;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none;min-height:40px}
+@media(hover:hover) and (pointer:fine){.calmenu a:hover,.calmenu button:hover{background:var(--hov)}}
+@media(max-width:600px){.calmenu{left:0;right:auto}}
 .legal{border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.6;padding:20px max(5vw,16px) 28px;text-align:center}.legal p{max-width:820px;margin:0 auto}
 .about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
 .about h2{font-size:20px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
@@ -143,8 +152,10 @@ nav.tabs .count{margin-left:auto;font-size:15px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition-property:color,background-color,border-color,opacity!important}.go:active,.cal:active,.pill:active,.vtog:active,.profs button:active,.regions button:active{transform:none}}
 @media(max-width:600px){.ev>.side{grid-column:1/3;grid-row:auto}.ev>.tmr{grid-row:auto}.side{min-width:0}.side .go,.side .cal{align-self:auto}.side .src+.go{margin-top:0}}
 </style>
+<!--DATOS-ESTRUCTURADOS-->
 </head>
 <body>
+<a class="skip" href="#list">Saltar a la lista de congresos</a>
 <header class="band top">
  <div class="wrap">
   <div>
@@ -162,7 +173,7 @@ nav.tabs .count{margin-left:auto;font-size:15px;color:var(--mut)}
   </div>
   <div class="mapcol">
    <div class="regions" id="regions" role="group" aria-label="Región del mapa"></div>
-   <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Mapa de ciudades con congresos próximos"></svg><div class="tip" id="tip"></div></div>
+   <div class="mapbox" id="mapbox"><svg id="map" role="group" aria-label="Mapa de ciudades con congresos próximos"><g id="mbase" aria-hidden="true"></g><g id="mdots"></g></svg><div class="tip" id="tip"></div></div>
    <p class="legend">Cada punto es una ciudad con congresos próximos, más grande cuantos más hay. Toca uno para ver solo ese país.</p>
   </div>
  </div>
@@ -170,17 +181,18 @@ nav.tabs .count{margin-left:auto;font-size:15px;color:var(--mut)}
 
 <main class="band" style="padding-top:8px">
  <div class="wrap">
-  <nav class="tabs" aria-label="Vistas"><a href="#proximos" id="t-prox">Próximos</a><a href="#pasados" id="t-pas">Pasados y grabaciones</a><span class="count" id="count"></span></nav>
+  <nav class="tabs" aria-label="Vistas"><a href="#proximos" id="t-prox">Próximos</a><a href="#pasados" id="t-pas">Pasados y grabaciones</a><span class="count" id="count" aria-live="polite"></span></nav>
   <div class="filters">
    <input type="search" id="q" placeholder="Buscar por nombre, sociedad o ciudad" aria-label="Buscar">
    <select id="pais" aria-label="País"></select>
    <select id="sort" aria-label="Ordenar"><option value="fecha">Ordenar por fecha</option><option value="dist">Ordenar por cercanía</option><option value="video">Con video primero</option></select>
    <label class="vtog" for="vid"><input type="checkbox" id="vid"> Solo con video</label>
    <button class="pill" id="reset" type="button">Limpiar filtros</button>
+   <button class="pill" id="ics" type="button" hidden>Exportar lista al calendario (.ics)</button>
   </div>
-  <ul class="list" id="list"><li class="empty">Cargando congresos…</li></ul>
-  <noscript><p class="empty">Para ver y filtrar los congresos activa JavaScript en tu navegador.</p></noscript>
-  <p class="note">Datos revisados a diario (última actualización: <span id="upd"></span>) desde páginas oficiales y calendarios públicos, enlazados en cada evento como “fuente”. Fechas y sedes pueden cambiar: confirma siempre en el sitio oficial. Los videos son públicos en YouTube, publicados por los organizadores o por instituciones participantes, y se abren en una pestaña nueva. El temario muestra los ejes publicados por cada organizador; si aún no existe, se indica. Mapa: Natural Earth vía world-atlas (© Mike Bostock, licencia ISC).</p>
+  <ul class="list" id="list" tabindex="-1" aria-label="Congresos"><li class="empty">Cargando congresos…</li></ul>
+  <noscript><p class="empty">Para filtrar los congresos y ver el mapa activa JavaScript en tu navegador.</p><!--LISTA-SIN-JS--></noscript>
+  <p class="note">Datos revisados a diario (datos actualizados el <span id="upd"></span><span id="pub"></span>) desde páginas oficiales y calendarios públicos, enlazados en cada evento como “fuente”. Fechas y sedes pueden cambiar: confirma siempre en el sitio oficial. Los videos son públicos en YouTube, publicados por los organizadores o por instituciones participantes, y se abren en una pestaña nueva. El temario muestra los ejes publicados por cada organizador; si aún no existe, se indica. Mapa: Natural Earth vía world-atlas (© Mike Bostock, licencia ISC).</p>
  </div>
 </main>
 

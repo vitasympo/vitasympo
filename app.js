@@ -37,6 +37,7 @@ const km = (a, b, c, d) => { const R = 6371, r = Math.PI / 180, x = Math.sin((c 
 const rng = (e) => { const A = pd(e.a), B = pd(e.b); return A.getMonth() == B.getMonth() ? `${A.getDate()}–${B.getDate()}` : `${A.getDate()} ${MES[A.getMonth()]}–${B.getDate()}`; };
 const store = { get(k, d) { try { return localStorage.getItem("crs-" + k) ?? d; } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem("crs-" + k, v); } catch (_) {} } };
 const isPast = (e) => pd(e.b) < today;
+const fecha = (s) => pd(s).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" });
 
 const S = { view: "proximos", prof: store.get("prof", ""), city: store.get("city", "Lima"), esp: store.get("esp", ""), rg: store.get("rg", "Mundo"), pais: "", q: "", sort: store.get("sort", "fecha"), vid: false };
 if (!Object.prototype.hasOwnProperty.call(PN, S.prof)) S.prof = ""; if (!C[S.city]) S.city = C.Lima ? "Lima" : Object.keys(C)[0]; if (!VB[S.rg]) S.rg = "Mundo";
@@ -85,6 +86,20 @@ function temario(e) {
 }
 const gd = (s) => s.replace(/-/g, "");
 const nextDay = (s) => { const d = pd(s); d.setDate(d.getDate() + 1); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
+const outlook = (e) => "https://outlook.live.com/calendar/0/deeplink/compose?" + new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", allday: "true", startdt: e.a, enddt: nextDay(e.b).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"), subject: e.n, location: e.c + ", " + e.pais, body: `Organiza: ${e.o}\nSitio oficial: ${enlace(e.w)}\nVisto en VitaSympo` }).toString();
+// Archivo iCalendar (.ics): sirve para Apple Calendar, Outlook de escritorio, Google Calendar y otros.
+const icsTexto = (s) => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+const icsLinea = (l) => { const out = []; let x = l; while (x.length > 74) { out.push(x.slice(0, 74)); x = " " + x.slice(74); } out.push(x); return out.join("\r\n"); };
+function ics(lista) {
+  const ahora = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const ev = lista.map((e) => ["BEGIN:VEVENT", `UID:${gd(e.a)}-${e.i}@vitasympo.github.io`, `DTSTAMP:${ahora}`, `DTSTART;VALUE=DATE:${gd(e.a)}`, `DTEND;VALUE=DATE:${nextDay(e.b)}`, `SUMMARY:${icsTexto(e.n)}`, `LOCATION:${icsTexto(e.c + ", " + e.pais)}`, `DESCRIPTION:${icsTexto(`Organiza: ${e.o}\nSitio oficial: ${enlace(e.w)}\nConfirma fechas en el sitio oficial. Visto en VitaSympo.`)}`, `URL:${enlace(e.w)}`, "END:VEVENT"].map(icsLinea).join("\r\n"));
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VitaSympo//Congresos//ES", "CALSCALE:GREGORIAN", "X-WR-CALNAME:VitaSympo", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+function descargar(nombre, texto) {
+  const url = URL.createObjectURL(new Blob([texto], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 const gcal = (e) => "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: e.n, dates: gd(e.a) + "/" + nextDay(e.b), location: e.c + ", " + e.pais, details: `Organiza: ${e.o}\nSitio oficial: ${enlace(e.w)}\nVisto en VitaSympo` }).toString();
 function card(e) {
   const A = pd(e.a), past = isPast(e), d = days(e.a), k = dist(e);
@@ -99,7 +114,7 @@ function card(e) {
   <div class="dt"><div class="d">${rng(e)}</div><div class="m">${MES[pd(e.b).getMonth()]} ${pd(e.b).getFullYear()}</div></div>
   <div><h3>${e.n}</h3><p class="meta">${e.c}, ${e.pais} · ${e.o}</p>
    <div class="tags">${e.v.length ? html`<span class="tag v">${e.v.length === 1 ? "1 video" : e.v.length + " videos"}</span>` : ""}${e.p.map((p) => html`<span class="tag p">${PN[p] || p}</span>`)}${e.e.map((s) => html`<span class="tag">${s}</span>`)}${e.x ? html`<span class="tag">${e.x}</span>` : ""}</div></div>
-  <div class="side"><span class="when">${when}</span><span class="src">${k < 15 ? "En tu ciudad" : "A " + k.toLocaleString("es") + " km de " + S.city}</span><a class="go" href="${enlace(e.w)}" target="_blank" rel="noopener noreferrer">Sitio oficial<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>${past ? "" : html`<a class="cal" href="${gcal(e)}" target="_blank" rel="noopener noreferrer" aria-label="Añadir ${e.n} a Google Calendar">+ Google Calendar</a>`}<span class="src"><a href="${enlace(e.f)}" target="_blank" rel="noopener noreferrer">fuente</a></span></div>
+  <div class="side"><span class="when">${when}</span><span class="src">${k < 15 ? "En tu ciudad" : "A " + k.toLocaleString("es") + " km de " + S.city}</span><a class="go" href="${enlace(e.w)}" target="_blank" rel="noopener noreferrer">Sitio oficial<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>${past ? "" : html`<details class="calm"><summary class="cal" aria-label="Añadir ${e.n} a tu calendario">+ Calendario</summary><div class="calmenu"><a href="${gcal(e)}" target="_blank" rel="noopener noreferrer">Google Calendar</a><a href="${outlook(e)}" target="_blank" rel="noopener noreferrer">Outlook</a><button type="button" data-ics="${e.i}">Apple / iCalendar (.ics)</button></div></details>`}<span class="src"><a href="${enlace(e.f)}" target="_blank" rel="noopener noreferrer">fuente</a>${e.vf ? html` · verificado ${fecha(e.vf)}` : ""}</span></div>
   ${media}</li>`;
 }
 
@@ -112,6 +127,7 @@ function render() {
   let L = E.filter((e) => isPast(e) === past && match(e));
   const byDate = past ? (a, b) => b.a.localeCompare(a.a) : (a, b) => a.a.localeCompare(b.a);
   L.sort(S.sort === "dist" ? (a, b) => dist(a) - dist(b) || byDate(a, b) : S.sort === "video" ? (a, b) => b.v.length - a.v.length || byDate(a, b) : byDate);
+  VISIBLES = L; $("ics").hidden = past || !L.length;
   const nv = L.filter((e) => e.v.length).length;
   $("count").textContent = `${L.length} ${L.length === 1 ? "congreso" : "congresos"}${S.pais ? " en " + S.pais : S.rg !== "Mundo" ? " en " + S.rg : ""} · ${nv} con video`;
   const hint = !past && S.vid ? "Los videos aparecen cuando el congreso ya se realizó. Mira la pestaña “Pasados y grabaciones”." : "Prueba con otra área, otra región o todos los países.";
@@ -146,17 +162,25 @@ function draw() {
   const up = E.filter((e) => !isPast(e) && byProf(e) && (!S.esp || e.e.includes(S.esp)));
   const by = {}; up.forEach((e) => { (by[e.c] = by[e.c] || []).push(e); });
   const me = C[S.city];
+  const clave = [S.rg, W, H, LAND.length].join("|");
+  if (clave !== BASEKEY) { BASEKEY = clave; poner($("mbase"), html`${base(px)}`); }
   const partes = [];
-  for (let x = -150; x <= 150; x += 30) partes.push(html`<line x1="${x}" y1="-75" x2="${x}" y2="75" stroke="#8fb0e0" stroke-opacity=".09" stroke-width="${px(1)}"/>`);
-  for (let y = -60; y <= 60; y += 30) partes.push(html`<line x1="-180" y1="${y}" x2="180" y2="${y}" stroke="#8fb0e0" stroke-opacity="${y ? .09 : .16}" stroke-width="${px(1)}"/>`);
-  if (LAND) partes.push(html`<g aria-hidden="true"><path d="${LANDS}" transform="translate(${px(4)},${px(5)})" fill="#051a3d" opacity=".65"/><path d="${LANDS}" fill="#245aa6"/><path d="${LANDS}" fill="none" stroke="#8fb0e0" stroke-width="${px(1)}" stroke-linejoin="round"/></g>`);
   partes.push(html`<circle cx="${num(me[1])}" cy="${num(-me[0])}" r="${px(9)}" fill="none" stroke="#fff" stroke-width="${px(2)}"/><circle cx="${num(me[1])}" cy="${num(-me[0])}" r="${px(3)}" fill="#fff"/>`);
   for (const [c, l] of Object.entries(by).sort((a, b) => b[1].length - a[1].length)) {
     const r = 4 + Math.sqrt(l.length) * 3.4; const on = S.pais === C[c][2];
     partes.push(html`<g class="dot${on ? " on" : ""}" data-c="${c}" tabindex="0" role="button" aria-label="${c}, ${C[c][2]}: ${l.length} ${l.length === 1 ? "congreso" : "congresos"}"><circle cx="${num(C[c][1])}" cy="${num(-C[c][0])}" r="${px(r)}" fill="#f0692a" stroke="#0a2c60" stroke-width="${px(1.5)}"/></g>`);
   }
   partes.push(html`<text x="${num(me[1] + 12 / k)}" y="${num(-me[0] + 5 / k)}" fill="#fff" font-size="${px(14)}" font-weight="600" stroke="#0a2c60" stroke-width="${px(4)}" paint-order="stroke" aria-hidden="true">${S.city}</text>`);
-  poner(svg, html`${partes}`);
+  poner($("mdots"), html`${partes}`);
+}
+// Capa fija del mapa (cuadrícula y continentes): se redibuja solo cuando cambia la región o el tamaño.
+let BASEKEY = "";
+function base(px) {
+  const partes = [];
+  for (let x = -150; x <= 150; x += 30) partes.push(html`<line x1="${x}" y1="-75" x2="${x}" y2="75" stroke="#8fb0e0" stroke-opacity=".09" stroke-width="${px(1)}"/>`);
+  for (let y = -60; y <= 60; y += 30) partes.push(html`<line x1="-180" y1="${y}" x2="180" y2="${y}" stroke="#8fb0e0" stroke-opacity="${y ? .09 : .16}" stroke-width="${px(1)}"/>`);
+  if (LAND) partes.push(html`<g aria-hidden="true"><path d="${LANDS}" transform="translate(${px(4)},${px(5)})" fill="#051a3d" opacity=".65"/><path d="${LANDS}" fill="#245aa6"/><path d="${LANDS}" fill="none" stroke="#8fb0e0" stroke-width="${px(1)}" stroke-linejoin="round"/></g>`);
+  return partes;
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
 fetch("land.txt").then((r) => r.ok ? r.text() : "").then((t) => { if (/^[MLZ0-9 .\-]*$/.test(t)) { LAND = t; LANDS = unwrap(t); draw(); } }).catch(() => {});
@@ -167,6 +191,9 @@ svg.addEventListener("keydown", (ev) => { const g = ev.target.closest(".dot"); i
 svg.addEventListener("mousemove", (ev) => { const g = ev.target.closest(".dot"); if (!g) { tip.style.display = "none"; return; } const c = g.dataset.c; if (!C[c]) return; const n = E.filter((e) => !isPast(e) && e.c === c && byProf(e) && (!S.esp || e.e.includes(S.esp))).length; tip.textContent = `${c}, ${C[c][2]} · ${n} ${n === 1 ? "congreso" : "congresos"}`; const b = box.getBoundingClientRect(); tip.style.display = "block"; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth)) + "px"; tip.style.top = Math.max(0, ev.clientY - b.top - 34) + "px"; });
 svg.addEventListener("mouseleave", () => tip.style.display = "none");
 
+let VISIBLES = [];
+$("list").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-ics]"); if (!b) return; const e = E.find((x) => String(x.i) === b.dataset.ics); if (e) descargar("congreso-vitasympo.ics", ics([e])); });
+$("ics").addEventListener("click", () => { const L = VISIBLES.filter((e) => !isPast(e)); if (L.length) descargar("congresos-vitasympo.ics", ics(L)); });
 $("profs").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; S.prof = b.dataset.k; store.set("prof", S.prof); fillEsp(); fillPais(); store.set("esp", S.esp); render(); });
 $("regions").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; S.rg = b.dataset.r; store.set("rg", S.rg); fillPais(); render(); });
 $("city").addEventListener("change", (e) => { S.city = e.target.value; store.set("city", S.city); render(); });
@@ -175,11 +202,17 @@ $("pais").addEventListener("change", (e) => { S.pais = e.target.value; render();
 $("sort").addEventListener("change", (e) => { S.sort = e.target.value; store.set("sort", S.sort); render(); });
 $("vid").addEventListener("change", (e) => { S.vid = e.target.checked; render(); });
 $("q").addEventListener("input", (e) => { S.q = norm(e.target.value.trim()); render(); });
-$("reset").addEventListener("click", () => { S.esp = ""; S.pais = ""; S.q = ""; S.vid = false; S.rg = "Mundo"; $("q").value = ""; $("vid").checked = false; store.set("esp", ""); store.set("rg", "Mundo"); fillEsp(); fillPais(); render(); });
+// Limpia todos los filtros; la ciudad ("Estoy en") se mantiene porque es tu ubicación, no un filtro.
+$("reset").addEventListener("click", () => { S.prof = ""; S.esp = ""; S.pais = ""; S.q = ""; S.vid = false; S.rg = "Mundo"; S.sort = "fecha"; $("q").value = ""; $("vid").checked = false; $("sort").value = "fecha"; for (const k of ["prof", "esp"]) store.set(k, ""); store.set("rg", "Mundo"); store.set("sort", "fecha"); fillEsp(); fillPais(); render(); });
 const route = () => { S.view = location.hash === "#pasados" ? "pasados" : "proximos"; render(); };
 window.addEventListener("hashchange", route);
 { const [y, m, d] = VS.actualizado.split("-").map(Number); $("upd").textContent = new Date(y, m - 1, d).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }); }
 fillProfs(); fillEsp(); fillPais(); route();
+// Fecha y hora reales de la última publicación (la escribe GitHub Actions en estado.json).
+fetch("estado.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((st) => {
+  if (!st || !st.publicado) return; const d = new Date(st.publicado); if (isNaN(d)) return;
+  $("pub").textContent = ` · publicado el ${d.toLocaleString("es", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })} (tu hora local)`;
+}).catch(() => {});
 }
 
 fetch("datos.json", { cache: "no-cache" })
