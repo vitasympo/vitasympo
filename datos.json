@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-17",
+"actualizado":"2026-12-18",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -94,7 +94,8 @@
 "El Cairo":[30.04,31.24,"Egipto"],
 "Sídney":[-33.87,151.21,"Australia"],
 "Melbourne":[-37.81,144.96,"Australia"],
-"Auckland":[-36.85,174.76,"Nueva Zelanda"]
+"Auckland":[-36.85,174.76,"Nueva Zelanda"],
+"Manizales":[5.07,-75.52,"Colombia"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -232,6 +233,11 @@
 {"n":"NFOG 2027: Congreso Nórdico de Obstetricia y Ginecología","o":"Nordic Federation of Societies of Obstetrics and Gynecology","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"Tampere","a":"2027-08-24","b":"2027-08-27","w":"https://events.tuni.fi/nfog2027/","f":"https://nfog.org/?p=8940"},
 {"n":"37.º Congreso Mundial ISUOG 2027: ecografía en obstetricia y ginecología","o":"International Society of Ultrasound in Obstetrics and Gynecology (ISUOG)","p":["med","obs","tm"],"e":["Ginecología y obstetricia","Radiología e imágenes"],"c":"Lisboa","a":"2027-09-13","b":"2027-09-16","w":"https://www.isuog.org/events/isuog-world-congress-2027.html","f":"https://www.isuog.org/events/isuog-world-congress-2027.html","vf":"2026-12-17","x":"Cursos precongreso el 12 de septiembre en el Centro de Congresos de Lisboa."},
 {"n":"XXV Congreso Latinoamericano de Obstetricia y Ginecología (FLASOG 2026)","o":"FLASOG y Sociedad Peruana de Obstetricia y Ginecología","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"Lima","a":"2026-11-22","b":"2026-11-26","w":"https://www.dmccongresos.com/xxvcongresolatinoamericanodeobstetriciayginecologia","f":"https://flasog.org/2026/12/14/lima-2026-el-xxv-congreso-latinoamericano-de-obstetricia-y-ginecologia-un-encuentro-que-fortalece-la-integracion-cientifica-regional/","vf":"2026-12-17","r":[{"t":"Lima 2026: el XXV Congreso Latinoamericano de Obstetricia y Ginecología, un encuentro que fortalece la integración científica regional","s":"FLASOG","u":"https://flasog.org/2026/12/14/lima-2026-el-xxv-congreso-latinoamericano-de-obstetricia-y-ginecologia-un-encuentro-que-fortalece-la-integracion-cientifica-regional/"}]},
-{"n":"XXVII Congreso Latinoamericano de Bioquímica Clínica (COLABIOCLI 2026)","o":"Sociedad Boliviana de Bioquímica Clínica y COLABIOCLI, con IFCC","p":["tm","bio"],"e":["Laboratorio clínico"],"c":"Santa Cruz de la Sierra","a":"2026-10-07","b":"2026-10-10","w":"https://www.colabiocli2026.org/","f":"https://www.colabiocli2026.org/","vf":"2026-12-17","tm":{"ej":["Automatización","Calidad","Inteligencia artificial","Cuidado del medio ambiente en el laboratorio"]}}
+{"n":"XXVII Congreso Latinoamericano de Bioquímica Clínica (COLABIOCLI 2026)","o":"Sociedad Boliviana de Bioquímica Clínica y COLABIOCLI, con IFCC","p":["tm","bio"],"e":["Laboratorio clínico"],"c":"Santa Cruz de la Sierra","a":"2026-10-07","b":"2026-10-10","w":"https://www.colabiocli2026.org/","f":"https://www.colabiocli2026.org/","vf":"2026-12-17","tm":{"ej":["Automatización","Calidad","Inteligencia artificial","Cuidado del medio ambiente en el laboratorio"]}},
+{"n":"XXV Congreso Argentino de Kinesiología","o":"Asociación Argentina de Kinesiología (AAK)","p":["kin"],"e":["Kinesiología y fisioterapia"],"c":"Buenos Aires","a":"2025-10-23","b":"2025-10-25","w":"https://congresstools.com.ar/aak/index.html","f":"https://world.physio/event/xxv-argentine-congress-kinesiology","vf":"2026-12-18","x":"Sede: Auditorio Juan Pablo II, Universidad Católica Argentina (Puerto Madero)."},
+{"n":"XXIX Congreso Nacional de Fisioterapia ASCOFI: Horizontes de la Fisioterapia","o":"Asociación Colombiana de Fisioterapia (ASCOFI)","p":["kin"],"e":["Fisioterapia general"],"c":"Manizales","a":"2026-03-20","b":"2026-03-22","w":"https://ascofi.org.co/congreso2026/","f":"https://world.physio/event/horizons-physiotherapy-emerging-trends-and-challenges"},
+{"n":"Conferencia de la Región Sudamérica de World Physiotherapy 2026","o":"World Physiotherapy y Asociación de Fisioterapeutas del Uruguay","p":["kin"],"e":["Fisioterapia general"],"c":"Punta del Este","a":"2026-04-17","b":"2026-04-18","w":"https://world.physio/news/world-physiotherapy-south-america-region-conference-punta-del-este","f":"https://world.physio/news/world-physiotherapy-south-america-region-conference-punta-del-este"},
+{"n":"Gastro Lima 2026","o":"Sociedad de Gastroenterología del Perú","p":["med"],"e":["Gastroenterología","Hepatología","Endoscopia digestiva"],"c":"Lima","a":"2026-08-26","b":"2026-08-29","w":"https://socgastro.org.pe/gastrolima2026/","f":"https://www.intramed.net/content/gastro-lima-2026","x":"Sede: Swissôtel Lima."},
+{"n":"XXVI Congreso Peruano de Obstetricia y Ginecología 2025","o":"Sociedad Peruana de Obstetricia y Ginecología (SPOG)","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"Lima","a":"2025-08-12","b":"2025-08-15","w":"https://spogeventoscientificos.com/","f":"https://www.intramed.net/content/xxvi-congreso-peruano-e-obstetricia-y-ginecologia--congreso-internacional-2025","x":"Sede: Sheraton Lima Historic Center."}
 ]
 }
