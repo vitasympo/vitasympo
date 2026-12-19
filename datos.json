@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-18",
+"actualizado":"2026-12-19",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -95,7 +95,8 @@
 "Sídney":[-33.87,151.21,"Australia"],
 "Melbourne":[-37.81,144.96,"Australia"],
 "Auckland":[-36.85,174.76,"Nueva Zelanda"],
-"Manizales":[5.07,-75.52,"Colombia"]
+"Manizales":[5.07,-75.52,"Colombia"],
+"Denver":[39.74,-104.99,"Estados Unidos"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -238,6 +239,10 @@
 {"n":"XXIX Congreso Nacional de Fisioterapia ASCOFI: Horizontes de la Fisioterapia","o":"Asociación Colombiana de Fisioterapia (ASCOFI)","p":["kin"],"e":["Fisioterapia general"],"c":"Manizales","a":"2026-03-20","b":"2026-03-22","w":"https://ascofi.org.co/congreso2026/","f":"https://world.physio/event/horizons-physiotherapy-emerging-trends-and-challenges"},
 {"n":"Conferencia de la Región Sudamérica de World Physiotherapy 2026","o":"World Physiotherapy y Asociación de Fisioterapeutas del Uruguay","p":["kin"],"e":["Fisioterapia general"],"c":"Punta del Este","a":"2026-04-17","b":"2026-04-18","w":"https://world.physio/news/world-physiotherapy-south-america-region-conference-punta-del-este","f":"https://world.physio/news/world-physiotherapy-south-america-region-conference-punta-del-este"},
 {"n":"Gastro Lima 2026","o":"Sociedad de Gastroenterología del Perú","p":["med"],"e":["Gastroenterología","Hepatología","Endoscopia digestiva"],"c":"Lima","a":"2026-08-26","b":"2026-08-29","w":"https://socgastro.org.pe/gastrolima2026/","f":"https://www.intramed.net/content/gastro-lima-2026","x":"Sede: Swissôtel Lima."},
-{"n":"XXVI Congreso Peruano de Obstetricia y Ginecología 2025","o":"Sociedad Peruana de Obstetricia y Ginecología (SPOG)","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"Lima","a":"2025-08-12","b":"2025-08-15","w":"https://spogeventoscientificos.com/","f":"https://www.intramed.net/content/xxvi-congreso-peruano-e-obstetricia-y-ginecologia--congreso-internacional-2025","x":"Sede: Sheraton Lima Historic Center."}
+{"n":"XXVI Congreso Peruano de Obstetricia y Ginecología 2025","o":"Sociedad Peruana de Obstetricia y Ginecología (SPOG)","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"Lima","a":"2025-08-12","b":"2025-08-15","w":"https://spogeventoscientificos.com/","f":"https://www.intramed.net/content/xxvi-congreso-peruano-e-obstetricia-y-ginecologia--congreso-internacional-2025","x":"Sede: Sheraton Lima Historic Center."},
+{"n":"49.ª Convención Bienal de Sigma Theta Tau International","o":"Sigma Theta Tau International Honor Society of Nursing","p":["enf"],"e":["Enfermería general","Liderazgo en enfermería","Investigación en enfermería"],"c":"Denver","a":"2027-10-29","b":"2027-11-01","w":"https://www.sigmanursing.org/events/biennial-convention","f":"https://www.sigmanursing.org/events/biennial-convention","vf":"2026-12-19"},
+{"n":"XXX Congreso Peruano de Oftalmología 2025","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología"],"c":"Lima","a":"2025-08-13","b":"2025-08-16","w":"https://sociedadperuanadeoftalmologia.pe/xxx-congreso-peruano-de-oftalmologia-2025/","f":"https://sociedadperuanadeoftalmologia.pe/xxx-congreso-peruano-de-oftalmologia-2025/","vf":"2026-12-19","x":"Sede: The Westin Lima Hotel & Convention Center."},
+{"n":"XIII Congreso Internacional de Retina 2026: retina, trauma, úvea y oncología","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología"],"c":"Lima","a":"2026-02-12","b":"2026-02-14","w":"https://sociedadperuanadeoftalmologia.pe/xiii-congreso-internacional-de-retina-2026/","f":"https://sociedadperuanadeoftalmologia.pe/xiii-congreso-internacional-de-retina-2026/","vf":"2026-12-19","x":"Sede: Delfines Hotel & Convention Center.","tm":{"ej":["Retina","Trauma ocular","Úvea","Oncología ocular"]}},
+{"n":"XIX Congreso Regional de Oftalmología 2026 y XX Congreso de Salud Ocular Comunitaria","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología","Salud ocular comunitaria"],"c":"Lima","a":"2026-08-05","b":"2026-08-08","w":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","f":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","vf":"2026-12-19","x":"Sede: Swissôtel Lima."}
 ]
 }
