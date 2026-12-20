@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-19",
+"actualizado":"2026-12-20",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -96,7 +96,8 @@
 "Melbourne":[-37.81,144.96,"Australia"],
 "Auckland":[-36.85,174.76,"Nueva Zelanda"],
 "Manizales":[5.07,-75.52,"Colombia"],
-"Denver":[39.74,-104.99,"Estados Unidos"]
+"Denver":[39.74,-104.99,"Estados Unidos"],
+"Belém":[-1.455,-48.49,"Brasil"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -243,6 +244,11 @@
 {"n":"49.ª Convención Bienal de Sigma Theta Tau International","o":"Sigma Theta Tau International Honor Society of Nursing","p":["enf"],"e":["Enfermería general","Liderazgo en enfermería","Investigación en enfermería"],"c":"Denver","a":"2027-10-29","b":"2027-11-01","w":"https://www.sigmanursing.org/events/biennial-convention","f":"https://www.sigmanursing.org/events/biennial-convention","vf":"2026-12-19"},
 {"n":"XXX Congreso Peruano de Oftalmología 2025","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología"],"c":"Lima","a":"2025-08-13","b":"2025-08-16","w":"https://sociedadperuanadeoftalmologia.pe/xxx-congreso-peruano-de-oftalmologia-2025/","f":"https://sociedadperuanadeoftalmologia.pe/xxx-congreso-peruano-de-oftalmologia-2025/","vf":"2026-12-19","x":"Sede: The Westin Lima Hotel & Convention Center."},
 {"n":"XIII Congreso Internacional de Retina 2026: retina, trauma, úvea y oncología","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología"],"c":"Lima","a":"2026-02-12","b":"2026-02-14","w":"https://sociedadperuanadeoftalmologia.pe/xiii-congreso-internacional-de-retina-2026/","f":"https://sociedadperuanadeoftalmologia.pe/xiii-congreso-internacional-de-retina-2026/","vf":"2026-12-19","x":"Sede: Delfines Hotel & Convention Center.","tm":{"ej":["Retina","Trauma ocular","Úvea","Oncología ocular"]}},
-{"n":"XIX Congreso Regional de Oftalmología 2026 y XX Congreso de Salud Ocular Comunitaria","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología","Salud ocular comunitaria"],"c":"Lima","a":"2026-08-05","b":"2026-08-08","w":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","f":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","vf":"2026-12-19","x":"Sede: Swissôtel Lima."}
+{"n":"XIX Congreso Regional de Oftalmología 2026 y XX Congreso de Salud Ocular Comunitaria","o":"Sociedad Peruana de Oftalmología","p":["med"],"e":["Oftalmología","Salud ocular comunitaria"],"c":"Lima","a":"2026-08-05","b":"2026-08-08","w":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","f":"https://sociedadperuanadeoftalmologia.pe/xix-congreso-regional-de-oftalmologia-2026/","vf":"2026-12-19","x":"Sede: Swissôtel Lima."},
+{"n":"Congresos y Eventos SAP 2026: 11.º Congreso Argentino de Infectología Pediátrica y 8 congresos y jornadas más","o":"Sociedad Argentina de Pediatría (SAP)","p":["med","nut"],"e":["Pediatría","Infectología pediátrica","Emergencias pediátricas","Gastroenterología pediátrica","Nutrición pediátrica","Dermatología pediátrica"],"c":"Buenos Aires","a":"2026-09-24","b":"2026-09-27","w":"https://www.sap.org.ar/congresos/detalle-congreso/141","f":"https://www.sap.org.ar/congresos/detalle-congreso/141","vf":"2026-12-20","x":"Sede: Buenos Aires Marriott. Incluye 9 congresos y jornadas nacionales de la SAP en simultáneo.","tm":{"ej":["Infectología pediátrica","Emergencias y cuidados críticos","Pediatría general ambulatoria","Gastroenterología y hepatología pediátrica","Nutrición pediátrica","Dermatología pediátrica","Diagnóstico por imágenes en pediatría","Prevención de lesiones"]}},
+{"n":"42.º Congresso Brasileiro de Pediatria","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría"],"c":"Belo Horizonte","a":"2026-10-13","b":"2026-10-17","w":"https://www.sbp.com.br/especiais/eventos/42cbp/mensagem/","f":"https://www.sbp.com.br/especiais/eventos/42cbp/mensagem/","vf":"2026-12-20","x":"Sede: Expominas."},
+{"n":"19.º Congresso Brasileiro de Pneumologia Pediátrica","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría","Neumología pediátrica"],"c":"São Paulo","a":"2027-08-11","b":"2027-08-14","w":"https://www.sbp.com.br/especiais/eventos/19o-congresso-brasileiro-de-pneumologia-pediatrica/","f":"https://www.sbp.com.br/especiais/eventos/19o-congresso-brasileiro-de-pneumologia-pediatrica/","vf":"2026-12-20"},
+{"n":"24.º Congresso Brasileiro de Infectologia Pediátrica y 19.º Simpósio Brasileiro de Vacinas","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med","enf"],"e":["Pediatría","Infectología pediátrica","Vacunas"],"c":"Recife","a":"2027-08-25","b":"2027-08-28","w":"https://www.sbp.com.br/especiais/eventos/24-congresso-brasileiro-de-infectologia-pediatrica-e-19-simposio-brasileiro-de-vacinas/inscricoes/","f":"https://www.sbp.com.br/especiais/eventos/24-congresso-brasileiro-de-infectologia-pediatrica-e-19-simposio-brasileiro-de-vacinas/inscricoes/","vf":"2026-12-20","x":"Sede: Recife Expo Center."},
+{"n":"3.º Congresso de Pediatria da Região Norte (Pednorte)","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría"],"c":"Belém","a":"2027-06-17","b":"2027-06-19","w":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","f":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","vf":"2026-12-20"}
 ]
 }
