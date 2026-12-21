@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-20",
+"actualizado":"2026-12-21",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -97,7 +97,8 @@
 "Auckland":[-36.85,174.76,"Nueva Zelanda"],
 "Manizales":[5.07,-75.52,"Colombia"],
 "Denver":[39.74,-104.99,"Estados Unidos"],
-"Belém":[-1.455,-48.49,"Brasil"]
+"Belém":[-1.455,-48.49,"Brasil"],
+"Zaragoza":[41.65,-0.88,"España"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -249,6 +250,10 @@
 {"n":"42.º Congresso Brasileiro de Pediatria","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría"],"c":"Belo Horizonte","a":"2026-10-13","b":"2026-10-17","w":"https://www.sbp.com.br/especiais/eventos/42cbp/mensagem/","f":"https://www.sbp.com.br/especiais/eventos/42cbp/mensagem/","vf":"2026-12-20","x":"Sede: Expominas."},
 {"n":"19.º Congresso Brasileiro de Pneumologia Pediátrica","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría","Neumología pediátrica"],"c":"São Paulo","a":"2027-08-11","b":"2027-08-14","w":"https://www.sbp.com.br/especiais/eventos/19o-congresso-brasileiro-de-pneumologia-pediatrica/","f":"https://www.sbp.com.br/especiais/eventos/19o-congresso-brasileiro-de-pneumologia-pediatrica/","vf":"2026-12-20"},
 {"n":"24.º Congresso Brasileiro de Infectologia Pediátrica y 19.º Simpósio Brasileiro de Vacinas","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med","enf"],"e":["Pediatría","Infectología pediátrica","Vacunas"],"c":"Recife","a":"2027-08-25","b":"2027-08-28","w":"https://www.sbp.com.br/especiais/eventos/24-congresso-brasileiro-de-infectologia-pediatrica-e-19-simposio-brasileiro-de-vacinas/inscricoes/","f":"https://www.sbp.com.br/especiais/eventos/24-congresso-brasileiro-de-infectologia-pediatrica-e-19-simposio-brasileiro-de-vacinas/inscricoes/","vf":"2026-12-20","x":"Sede: Recife Expo Center."},
-{"n":"3.º Congresso de Pediatria da Região Norte (Pednorte)","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría"],"c":"Belém","a":"2027-06-17","b":"2027-06-19","w":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","f":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","vf":"2026-12-20"}
+{"n":"3.º Congresso de Pediatria da Região Norte (Pednorte)","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Pediatría"],"c":"Belém","a":"2027-06-17","b":"2027-06-19","w":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","f":"https://www.sbp.com.br/especiais/eventos/3-congresso-de-pediatria-da-regiao-norte-pednorte/inscricoes/","vf":"2026-12-20"},
+{"n":"ADLM 2027: Reunión Científica Anual y Clinical Lab Expo","o":"Association for Diagnostics & Laboratory Medicine (ADLM)","p":["tm","bio","med"],"e":["Laboratorio clínico","Bioquímica clínica"],"c":"Chicago","a":"2027-07-25","b":"2027-07-29","w":"https://meeting.myadlm.org/","f":"https://myadlm.org/meetings-and-events/Annual-Meeting","vf":"2026-12-21"},
+{"n":"SENPE 2027: 42.º Congreso de la Sociedad Española de Nutrición Clínica y Metabolismo","o":"Sociedad Española de Nutrición Clínica y Metabolismo (SENPE)","p":["nut","med","enf"],"e":["Nutrición clínica"],"c":"Zaragoza","a":"2027-05-05","b":"2027-05-07","w":"https://congreso-senpe.com/","f":"https://congreso-senpe.com/","vf":"2026-12-21"},
+{"n":"XXX Congresso Brasileiro de Nutrologia (CBN 2026) y III World Congress of Nutrology","o":"Associação Brasileira de Nutrologia (ABRAN)","p":["med","nut"],"e":["Nutrología","Obesidad"],"c":"São Paulo","a":"2026-09-24","b":"2026-09-26","w":"https://abran.org.br/cbn2026/lang/eng","f":"https://abran.org.br/cbn2026/lang/eng","vf":"2026-12-21","r":[{"t":"Congresso de Nutrologia debateu os avanços no diagnóstico e tratamento da obesidade","s":"Conselho Federal de Medicina","u":"https://portal.cfm.org.br/noticias/congresso-de-nutrologia-debateu-os-avancos-no-diagnostico-e-tratamento-da-obesidade/"}]},
+{"n":"40.º Congreso Colombiano de Metabolismo y Nutrición Clínica","o":"Asociación Colombiana de Nutrición Clínica (ACNC)","p":["nut","med","enf"],"e":["Nutrición clínica","Metabolismo"],"c":"Bogotá","a":"2026-08-19","b":"2026-08-22","w":"https://nutriclinicacolombia.org/nuevo/index.php/congreso-2026/","f":"https://nutriclinicacolombia.org/nuevo/index.php/congreso-2026/","vf":"2026-12-21"}
 ]
 }
