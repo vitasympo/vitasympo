@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-25",
+"actualizado":"2026-12-26",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -103,7 +103,11 @@
 "San Diego":[32.72,-117.16,"Estados Unidos"],
 "Puebla":[19.04,-98.21,"México"],
 "Atenas":[37.98,23.73,"Grecia"],
-"Campos do Jordão":[-22.74,-45.59,"Brasil"]
+"Campos do Jordão":[-22.74,-45.59,"Brasil"],
+"San Juan":[-31.54,-68.53,"Argentina"],
+"Fortaleza":[-3.73,-38.53,"Brasil"],
+"Sevilla":[37.39,-5.98,"España"],
+"Kuala Lumpur":[3.14,101.69,"Malasia"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -132,7 +136,8 @@
 "Australia":"Oceanía",
 "Nueva Zelanda":"Oceanía",
 "Dinamarca":"Europa",
-"Grecia":"Europa"
+"Grecia":"Europa",
+"Malasia":"Asia"
 },
 "congresos":[
 {"n":"ACC Latin America 2027","o":"American College of Cardiology","p":["med"],"e":["Cardiología"],"c":"Lima","a":"2027-09-16","b":"2027-09-18","w":"https://www.acc.org/LatinAmerica2027","f":"https://www.acc.org/LatinAmerica2027","tm":{"ej":["Arritmias","Prevención cardiovascular","Insuficiencia cardiaca y miocardiopatías","Intervencionismo y cardiopatía isquémica","Imagen multimodal","Valvulopatías"]}},
@@ -176,7 +181,7 @@
 {"n":"80.º Congresso Brasileiro de Dermatologia","o":"Sociedade Brasileira de Dermatologia","p":["med"],"e":["Dermatología"],"c":"Brasília","a":"2027-09-04","b":"2027-09-06","w":"https://www.sbd.org.br/","f":"https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-de-dermatologia-2027"},
 {"n":"Congresso Brasileiro de Reumatologia 2027","o":"Sociedade Brasileira de Reumatologia","p":["med"],"e":["Reumatología"],"c":"Florianópolis","a":"2027-09-08","b":"2027-09-11","w":"https://www.reumatologia.org.br/eventos/","f":"https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-medicos-2027"},
 {"n":"Congresso Brasileiro de Radiologia e Diagnóstico por Imagem","o":"CBR","p":["med","tm"],"e":["Radiología e imágenes"],"c":"Foz do Iguaçu","a":"2027-09-16","b":"2027-09-18","w":"https://congresso.cbr.org.br/maratona/","f":"https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-medicos-2027"},
-{"n":"CBAEM 2027: Atualização em Endocrinologia e Metabologia","o":"SBEM","p":["med"],"e":["Endocrinología"],"c":"Brasília","a":"2027-10-08","b":"2027-10-11","w":"https://cbaemsbem.com.br/","f":"https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-medicos-2027"},
+{"n":"CBAEM 2027: Atualização em Endocrinologia e Metabologia","o":"SBEM","p":["med"],"e":["Endocrinología"],"c":"Brasília","a":"2027-09-03","b":"2027-09-06","w":"https://cbaemsbem.com.br/","f":"https://cbaemsbem.com.br/","vf":"2026-12-26"},
 {"n":"41.º Congresso Brasileiro de Urologia","o":"Sociedade Brasileira de Urologia","p":["med"],"e":["Urología"],"c":"Rio de Janeiro","a":"2027-11-20","b":"2027-11-23","w":"https://portaldaurologia.org.br/","f":"https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-medicos-2027"},
 {"n":"31.º Congreso del Consejo Internacional de Enfermería (CIE/ICN 2027)","o":"International Council of Nurses y Taiwan Nurses Association","p":["enf"],"e":["Enfermería general"],"c":"Taipéi","a":"2027-07-08","b":"2027-07-11","w":"https://icn.ch/events/icn-congress-2027-worlds-largest-international-gathering-nurses","f":"https://icn.ch/events/icn-congress-2027-worlds-largest-international-gathering-nurses","vf":"2026-12-17"},
 {"n":"V Congreso Mundial de Enfermería Crítica 2027","o":"Asociación Mexicana de Enfermeras Especializadas en Medicina Crítica (AMEEMCTI)","p":["enf"],"e":["Cuidados críticos"],"c":"Ciudad de México","a":"2027-10-25","b":"2027-10-27","w":"https://congreso-ameemcti.com/","f":"https://saludyenfermeria.org/eventos/iv-congreso-mundial-y-ix-congreso-latinoamericano-de-enfermeria-critica-ameemcti/"},
@@ -281,6 +286,11 @@
 {"n":"EFORT 2027: 28.º Congreso Anual de Ortopedia y Traumatología","o":"European Federation of National Associations of Orthopaedics and Traumatology (EFORT)","p":["med"],"e":["Ortopedia y traumatología"],"c":"Atenas","a":"2027-05-19","b":"2027-05-21","w":"https://congress.efort.org/","f":"https://congress.efort.org/","vf":"2026-12-25","x":"Sede: Megaron Athens International Conference Centre."},
 {"n":"XXII Congresso Brasileiro do Quadril 2027 (cirugía de cadera)","o":"Sociedade Brasileira do Quadril (SBQ)","p":["med"],"e":["Ortopedia y traumatología"],"c":"Campos do Jordão","a":"2027-09-15","b":"2027-09-18","w":"https://sbot.org.br/eventos-sbot/xxii-congresso-brasileiro-do-quadril-2027/","f":"https://sbot.org.br/eventos-sbot/xxii-congresso-brasileiro-do-quadril-2027/","vf":"2026-12-25","x":"Sede: Campos Hall."},
 {"n":"ICCB 2027: Congreso Internacional de Biología de la Conservación","o":"Society for Conservation Biology (SCB)","p":["bio"],"e":["Ecología y conservación"],"c":"Puebla","a":"2027-06-27","b":"2027-07-01","w":"https://conbio.org/mini-sites/iccb-2027/","f":"https://conbio.org/mini-sites/iccb-2027/about/","vf":"2026-12-25","x":"Sede: Centro de Convenciones Puebla William O. Jenkins."},
-{"n":"IX Congreso Iberoamericano de Medicina Familiar y Comunitaria y X Congreso Paraguayo de Medicina Familiar","o":"CIMF y Sociedad Paraguaya de Medicina Familiar (SPMF)","p":["med"],"e":["Medicina familiar y general"],"c":"Asunción","a":"2026-07-22","b":"2026-07-25","w":"https://www.spmfcongresos.com/","f":"https://www.globalfamilydoctor.com/Conferences/IXCongresoIberoamericano.aspx","vf":"2026-12-25","r":[{"t":"CIMF WONCA Iberoamerica Conference Report 2026","s":"WONCA","u":"https://www.globalfamilydoctor.com/News/AsuncionConferenceReport2026_EN.aspx"}]}
+{"n":"IX Congreso Iberoamericano de Medicina Familiar y Comunitaria y X Congreso Paraguayo de Medicina Familiar","o":"CIMF y Sociedad Paraguaya de Medicina Familiar (SPMF)","p":["med"],"e":["Medicina familiar y general"],"c":"Asunción","a":"2026-07-22","b":"2026-07-25","w":"https://www.spmfcongresos.com/","f":"https://www.globalfamilydoctor.com/Conferences/IXCongresoIberoamericano.aspx","vf":"2026-12-25","r":[{"t":"CIMF WONCA Iberoamerica Conference Report 2026","s":"WONCA","u":"https://www.globalfamilydoctor.com/News/AsuncionConferenceReport2026_EN.aspx"}]},
+{"n":"36.º Congreso Argentino e Internacional de Terapia Intensiva (SATI 2026)","o":"Sociedad Argentina de Terapia Intensiva (SATI)","p":["med","enf","kin"],"e":["Medicina crítica","Cuidados críticos"],"c":"San Juan","a":"2026-08-19","b":"2026-08-21","w":"https://congresos.sati.org.ar/","f":"https://congresos.sati.org.ar/","vf":"2026-12-26","x":"Sede: Teatro del Bicentenario.","v":[{"id":"ecuqpPIee-Q","t":"Acto Apertura | 36° Congreso Argentino e Internacional de Terapia Intensiva SATI – Dr. Fernando Ríos","c":"Sociedad Argentina de Terapia Intensiva"}],"r":[{"t":"Informe de resultados del 36.º Congreso Argentino e Internacional de Terapia Intensiva","s":"SATI","u":"https://www.sati.org.ar/wp-content/uploads/Informe_Congreso_SATI_2026.pdf"}]},
+{"n":"WCN 2027: Congreso Mundial de Nefrología de la ISN","o":"International Society of Nephrology (ISN)","p":["med"],"e":["Nefrología"],"c":"Kuala Lumpur","a":"2027-04-01","b":"2027-04-04","w":"https://www.theisn.org/wcn27/","f":"https://www.theisn.org/wcn/about","vf":"2026-12-26"},
+{"n":"IX Congresso Internacional de Odontologia do Ceará (CIOCE 2027)","o":"Associação Brasileira de Odontologia, sección Ceará (ABO-CE)","p":["odo"],"e":["Odontología general"],"c":"Fortaleza","a":"2027-04-17","b":"2027-04-20","w":"https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce","f":"https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce","vf":"2026-12-26","x":"Sede: Centro de Eventos do Ceará."},
+{"n":"LXII Congreso Nacional de la SEMICYUC 2027, junto con la SEEIUC","o":"SEMICYUC (medicina intensiva) y SEEIUC (enfermería intensiva)","p":["med","enf"],"e":["Medicina crítica","Cuidados críticos"],"c":"Sevilla","a":"2027-06-06","b":"2027-06-09","w":"https://semicyuc.org/congreso2027/","f":"https://semicyuc.org/congreso2027/","vf":"2026-12-26","x":"Sede: Barceló Convention Center, Sevilla."},
+{"n":"15.º Congresso Internacional de Ortodontia da ABOR","o":"Associação Brasileira de Ortodontia e Ortopedia Facial (ABOR)","p":["odo"],"e":["Ortodoncia"],"c":"Goiânia","a":"2027-10-13","b":"2027-10-16","w":"https://congresso.abor.org.br/","f":"https://congresso.abor.org.br/","vf":"2026-12-26","x":"Sede: Centro de Convenções de Goiânia (CCGO)."}
 ]
 }
