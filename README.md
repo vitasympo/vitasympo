@@ -1,6 +1,6 @@
 # VitaSympo
 
-Repositorio público y gratuito de congresos médicos y de ciencias de la salud (medicina, odontología, enfermería, tecnología médica, obstetricia, fisioterapia, biología y nutrición): próximos eventos con fecha, sede y enlace oficial, y lo que se compartió en los anteriores (videos libres de YouTube, artículos y fotos).
+Repositorio público y gratuito de congresos médicos y de ciencias de la salud (medicina, odontología, enfermería, tecnología médica, obstetricia, fisioterapia, biología, nutrición y veterinaria): próximos eventos con fecha, sede y enlace oficial, y lo que se compartió en los anteriores (videos libres de YouTube, artículos y fotos).
 
 En línea: https://vitasympo.github.io/vitasympo/
 
@@ -35,7 +35,7 @@ Claves de cada congreso (una línea por congreso):
 |---|---|---|
 | `n` | nombre | sí |
 | `o` | quién organiza | sí |
-| `p` | profesiones: `med odo enf tm obs kin bio nut` | sí |
+| `p` | profesiones: `med odo enf tm obs kin bio nut vet` | sí |
 | `e` | especialidades o áreas (lista) | sí |
 | `c` | ciudad (debe existir en `ciudades`) | sí |
 | `a` / `b` | inicio / fin, `AAAA-MM-DD` (fechas reales, máximo 31 días) | sí |

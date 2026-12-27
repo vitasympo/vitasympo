@@ -107,7 +107,11 @@
 "San Juan":[-31.54,-68.53,"Argentina"],
 "Fortaleza":[-3.73,-38.53,"Brasil"],
 "Sevilla":[37.39,-5.98,"España"],
-"Kuala Lumpur":[3.14,101.69,"Malasia"]
+"Kuala Lumpur":[3.14,101.69,"Malasia"],
+"Bucaramanga":[7.12,-73.12,"Colombia"],
+"Mineápolis":[44.98,-93.27,"Estados Unidos"],
+"Valencia":[39.47,-0.38,"España"],
+"Varsovia":[52.23,21.01,"Polonia"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -137,7 +141,8 @@
 "Nueva Zelanda":"Oceanía",
 "Dinamarca":"Europa",
 "Grecia":"Europa",
-"Malasia":"Asia"
+"Malasia":"Asia",
+"Polonia":"Europa"
 },
 "congresos":[
 {"n":"ACC Latin America 2027","o":"American College of Cardiology","p":["med"],"e":["Cardiología"],"c":"Lima","a":"2027-09-16","b":"2027-09-18","w":"https://www.acc.org/LatinAmerica2027","f":"https://www.acc.org/LatinAmerica2027","tm":{"ej":["Arritmias","Prevención cardiovascular","Insuficiencia cardiaca y miocardiopatías","Intervencionismo y cardiopatía isquémica","Imagen multimodal","Valvulopatías"]}},
@@ -291,6 +296,16 @@
 {"n":"WCN 2027: Congreso Mundial de Nefrología de la ISN","o":"International Society of Nephrology (ISN)","p":["med"],"e":["Nefrología"],"c":"Kuala Lumpur","a":"2027-04-01","b":"2027-04-04","w":"https://www.theisn.org/wcn27/","f":"https://www.theisn.org/wcn/about","vf":"2026-12-26"},
 {"n":"IX Congresso Internacional de Odontologia do Ceará (CIOCE 2027)","o":"Associação Brasileira de Odontologia, sección Ceará (ABO-CE)","p":["odo"],"e":["Odontología general"],"c":"Fortaleza","a":"2027-04-17","b":"2027-04-20","w":"https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce","f":"https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce","vf":"2026-12-26","x":"Sede: Centro de Eventos do Ceará."},
 {"n":"LXII Congreso Nacional de la SEMICYUC 2027, junto con la SEEIUC","o":"SEMICYUC (medicina intensiva) y SEEIUC (enfermería intensiva)","p":["med","enf"],"e":["Medicina crítica","Cuidados críticos"],"c":"Sevilla","a":"2027-06-06","b":"2027-06-09","w":"https://semicyuc.org/congreso2027/","f":"https://semicyuc.org/congreso2027/","vf":"2026-12-26","x":"Sede: Barceló Convention Center, Sevilla."},
-{"n":"15.º Congresso Internacional de Ortodontia da ABOR","o":"Associação Brasileira de Ortodontia e Ortopedia Facial (ABOR)","p":["odo"],"e":["Ortodoncia"],"c":"Goiânia","a":"2027-10-13","b":"2027-10-16","w":"https://congresso.abor.org.br/","f":"https://congresso.abor.org.br/","vf":"2026-12-26","x":"Sede: Centro de Convenções de Goiânia (CCGO)."}
+{"n":"15.º Congresso Internacional de Ortodontia da ABOR","o":"Associação Brasileira de Ortodontia e Ortopedia Facial (ABOR)","p":["odo"],"e":["Ortodoncia"],"c":"Goiânia","a":"2027-10-13","b":"2027-10-16","w":"https://congresso.abor.org.br/","f":"https://congresso.abor.org.br/","vf":"2026-12-26","x":"Sede: Centro de Convenções de Goiânia (CCGO)."},
+{"n":"Congreso Mundial de la Asociación Mundial de Veterinaria (WVAC 2027)","o":"World Veterinary Association (WVA) y Federación MVZ de México (FedMVZ)","p":["vet"],"e":["Medicina veterinaria general","Una Salud","Bienestar animal"],"c":"Mérida","a":"2027-04-20","b":"2027-04-23","w":"https://wvac2027.org/","f":"https://wvac2027.org/","vf":"2026-12-26"},
+{"n":"Latin American Veterinary Conference (LAVC 2027)","o":"Latin American Veterinary Conference (LAVC)","p":["vet"],"e":["Medicina veterinaria general","Pequeños animales"],"c":"Lima","a":"2027-05-17","b":"2027-05-20","w":"https://lavc.pe/es","f":"https://lavc.pe/es","vf":"2026-12-26","x":"Sede: Centro de Exposiciones Jockey, Santiago de Surco."},
+{"n":"Congreso VEPA Colombia 2027","o":"VEPA Colombia","p":["vet"],"e":["Pequeños animales"],"c":"Bucaramanga","a":"2027-06-02","b":"2027-06-04","w":"https://vepa.com.co/","f":"https://vepa.com.co/","vf":"2026-12-26"},
+{"n":"Congresso Brasileiro da Anclivepa (CBA Floripa 2027)","o":"Anclivepa (clínicos veterinarios de pequeños animales de Brasil)","p":["vet"],"e":["Pequeños animales"],"c":"Florianópolis","a":"2027-05-19","b":"2027-05-21","w":"https://www.cbafloripa.com.br/","f":"https://www.cbafloripa.com.br/","vf":"2026-12-26","x":"Sede: Centro de Convenções CentroSul."},
+{"n":"XXVI Congreso de Especialidades Veterinarias AVEPA-GTA","o":"AVEPA (veterinarios españoles especialistas en pequeños animales)","p":["vet"],"e":["Pequeños animales"],"c":"Valencia","a":"2027-04-16","b":"2027-04-17","w":"https://avepa-gta.onsitevents.com/","f":"https://palcongres-vlc.com/es/event/xxvi-congreso-de-especialidades-veterinarias-de-avepa-gta/","vf":"2026-12-26","x":"Sede: Palacio de Congresos de Valencia."},
+{"n":"AVMA Convention 2027","o":"American Veterinary Medical Association (AVMA)","p":["vet"],"e":["Medicina veterinaria general"],"c":"Mineápolis","a":"2027-07-16","b":"2027-07-20","w":"https://www.avma.org/events/avma-convention","f":"https://www.avma.org/events","vf":"2026-12-26"},
+{"n":"52.º Congreso Mundial de WSAVA 2027","o":"World Small Animal Veterinary Association (WSAVA)","p":["vet"],"e":["Pequeños animales"],"c":"Nueva Delhi","a":"2027-11-05","b":"2027-11-07","w":"https://wsavacongress.org/","f":"https://wsava.org/congress/","vf":"2026-12-26","x":"Sede: Yashobhoomi Convention Center."},
+{"n":"XXV Congreso de Medicina Veterinaria de Costa Rica 2026","o":"Colegio de Profesionales en Medicina Veterinaria de Costa Rica","p":["vet"],"e":["Medicina veterinaria general","Pequeños animales","Equinos","Animales de producción","Fauna silvestre"],"c":"San José","a":"2026-11-05","b":"2026-11-06","w":"https://congresoveterinariocr.com/","f":"https://congresoveterinariocr.com/","vf":"2026-12-26","x":"Sede: Hotel Radisson San José.","v":[{"id":"zbNBvUKX-VA","t":"XXV Congreso de Medicina Veterinaria 2026","c":"Colegio Profesionales en Medicina Veterinaria CR"}]},
+{"n":"51.º Congreso Mundial de WSAVA 2026","o":"WSAVA, con PSAVA (Polonia) y FECAVA","p":["vet"],"e":["Pequeños animales"],"c":"Varsovia","a":"2026-10-13","b":"2026-10-15","w":"https://wsava.org/congress/","f":"https://wsava.org/congress/","vf":"2026-12-26"},
+{"n":"41.º Congreso de la Asociación Mundial de Veterinaria (WVAC 2026)","o":"World Veterinary Association (WVA) y Japan Veterinary Medical Association (JVMA)","p":["vet"],"e":["Medicina veterinaria general"],"c":"Tokio","a":"2026-04-21","b":"2026-04-24","w":"https://jvma-vet.jp/wvac2026/en/","f":"https://jvma-vet.jp/wvac2026/en/","vf":"2026-12-26","x":"Sede: Tokyo International Forum."}
 ]
 }

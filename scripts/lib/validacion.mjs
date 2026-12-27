@@ -2,7 +2,7 @@
 // Se usa en scripts/validar.mjs, en las pruebas y en GitHub Actions antes de publicar.
 // Los datos se leen con JSON.parse: nunca se ejecutan como código.
 
-export const PROFESIONES = ["med", "odo", "enf", "tm", "obs", "kin", "bio", "nut"];
+export const PROFESIONES = ["med", "odo", "enf", "tm", "obs", "kin", "bio", "nut", "vet"];
 export const REGIONES = ["Latinoamérica", "Norteamérica", "Europa", "Asia", "África", "Oceanía"];
 
 // Organizadores o agregadores de congresos de dudosa reputación ("depredadores").

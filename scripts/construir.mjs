@@ -29,7 +29,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const proximos = datos.congresos.filter((e) => e.b >= hoy).sort((a, b) => a.a.localeCompare(b.a));
 
 // 1. Datos estructurados Schema.org (Event) para buscadores.
-const PROF = { med: "Medicina", odo: "Odontología", enf: "Enfermería", tm: "Tecnología médica", obs: "Obstetricia", kin: "Kinesiología y fisioterapia", bio: "Biología", nut: "Nutrición" };
+const PROF = { med: "Medicina", odo: "Odontología", enf: "Enfermería", tm: "Tecnología médica", obs: "Obstetricia", kin: "Kinesiología y fisioterapia", bio: "Biología", nut: "Nutrición", vet: "Veterinaria" };
 const eventos = proximos.map((e) => ({
   "@type": "Event",
   name: e.n,
