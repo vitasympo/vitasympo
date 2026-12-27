@@ -23,7 +23,7 @@ const RG = VS.regiones;
 const region = (p) => RG[p] || "Latinoamérica";
 const VB = { "Mundo": [-170, -75, 345, 135], "Latinoamérica": [-120, -34, 90, 92], "Norteamérica": [-135, -63, 85, 45], "Europa": [-14, -66, 52, 32], "Asia": [60, -58, 95, 62], "África": [-22, -40, 78, 78], "Oceanía": [108, 6, 74, 46] };
 
-const PROFS = [["", "Todas"], ["med", "Medicina"], ["odo", "Odontología"], ["enf", "Enfermería"], ["tm", "Tecnología médica"], ["obs", "Obstetricia"], ["kin", "Kinesiología y fisioterapia"], ["bio", "Biología"], ["nut", "Nutrición"]];
+const PROFS = [["", "Todas"], ["med", "Medicina"], ["odo", "Odontología"], ["enf", "Enfermería"], ["tm", "Tecnología médica"], ["obs", "Obstetricia"], ["kin", "Kinesiología y fisioterapia"], ["bio", "Biología"], ["nut", "Nutrición"], ["vet", "Veterinaria"]];
 const PN = Object.fromEntries(PROFS);
 // Solo se muestran congresos cuya ciudad existe (el validador ya lo exige; esto evita que la página falle).
 const E = VS.congresos.filter((x) => C[x.c]).map((x, i) => ({ ...x, i, p: Array.isArray(x.p) && x.p.length ? x.p : ["med"], e: Array.isArray(x.e) ? x.e : [], pais: C[x.c][2], rg: region(C[x.c][2]), lat: C[x.c][0], lng: C[x.c][1], v: Array.isArray(x.v) ? x.v : [], r: Array.isArray(x.r) ? x.r : [] }));
