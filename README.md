@@ -41,7 +41,7 @@ Claves de cada congreso (una línea por congreso):
 | `a` / `b` | inicio / fin, `AAAA-MM-DD` (fechas reales, máximo 31 días) | sí |
 | `w` | sitio oficial (`https://`) | sí |
 | `f` | fuente donde se verificó (`https://`) | sí |
-| `vf` | fecha de la última verificación, `AAAA-MM-DD` | no (recomendada) |
+| `vf` | fecha de la última verificación, `AAAA-MM-DD`. Si falta en un congreso próximo, la página muestra “Por confirmar” | no (recomendada) |
 | `x` | nota corta | no |
 | `tm` | temario `{"ej":["eje 1"],"u":"https://programa","l":"texto del enlace"}` | no |
 | `v` | videos de YouTube `[{"id":"11 caracteres","t":"título","c":"canal"}]` | no |
