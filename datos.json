@@ -1,5 +1,5 @@
 {
-"actualizado":"2026-12-29",
+"actualizado":"2026-12-30",
 "ciudades":{
 "Lima":[-12.05,-77.04,"Perú"],
 "Arequipa":[-16.41,-71.54,"Perú"],
@@ -114,7 +114,8 @@
 "Varsovia":[52.23,21.01,"Polonia"],
 "Glasgow":[55.86,-4.25,"Reino Unido"],
 "Las Vegas":[36.17,-115.14,"Estados Unidos"],
-"Basilea":[47.56,7.59,"Suiza"]
+"Basilea":[47.56,7.59,"Suiza"],
+"Bali":[-8.8,115.23,"Indonesia"]
 },
 "regiones":{
 "Estados Unidos":"Norteamérica",
@@ -146,7 +147,8 @@
 "Grecia":"Europa",
 "Malasia":"Asia",
 "Polonia":"Europa",
-"Suiza":"Europa"
+"Suiza":"Europa",
+"Indonesia":"Asia"
 },
 "congresos":[
 {"n":"ACC Latin America 2027","o":"American College of Cardiology","p":["med"],"e":["Cardiología"],"c":"Lima","a":"2027-09-16","b":"2027-09-18","w":"https://www.acc.org/LatinAmerica2027","f":"https://www.acc.org/LatinAmerica2027","tm":{"ej":["Arritmias","Prevención cardiovascular","Insuficiencia cardiaca y miocardiopatías","Intervencionismo y cardiopatía isquémica","Imagen multimodal","Valvulopatías"]}},
@@ -237,7 +239,7 @@
 {"n":"63.º Congreso Argentino de Neurología","o":"Sociedad Neurológica Argentina","p":["med"],"e":["Neurología"],"c":"Mar del Plata","a":"2026-11-24","b":"2026-11-27","w":"https://congresoneurologia.com.ar/","f":"https://www.intramed.net/content/63-congreso-argentino-de-neurologia","v":[{"id":"VeMmSHMfO2o","t":"La Neurorradiología dice presente en el 63.º Congreso Argentino de Neurología","c":"Sociedad Neurológica Argentina"}]},
 {"n":"XXIX Congreso Nacional de Medicina Interna","o":"Asociación Colombiana de Medicina Interna (ACMI)","p":["med"],"e":["Medicina interna"],"c":"Medellín","a":"2026-08-12","b":"2026-08-15","w":"https://acmi.eventos26.eventechvirtual.com/","f":"https://www.intramed.net/content/xxix-congreso-nacional-de-medicina-interna"},
 {"n":"IV Congreso Internacional de Medicina Interna y Clínica Médica","o":"Sociedad de Medicina Interna de Buenos Aires","p":["med"],"e":["Medicina interna"],"c":"Buenos Aires","a":"2026-10-24","b":"2026-10-28","w":"https://smiba.org.ar/","f":"https://www.acponline.org/about-acp/acp-global-engagement/future-worldwide-meetingsevents-internal-medicine-societies-around-the-world"},
-{"n":"XXIV Congreso Peruano de Medicina Interna","o":"Sociedad Peruana de Medicina Interna","p":["med"],"e":["Medicina interna"],"c":"Lima","a":"2026-10-29","b":"2026-11-01","w":"https://sociedadperuanademedicinainterna.org.pe/","f":"https://www.acponline.org/about-acp/acp-global-engagement/future-worldwide-meetingsevents-internal-medicine-societies-around-the-world"},
+{"n":"XXIV Congreso Peruano de Medicina Interna","o":"Sociedad Peruana de Medicina Interna","p":["med"],"e":["Medicina interna"],"c":"Lima","a":"2026-10-29","b":"2026-11-01","w":"https://sociedadperuanademedicinainterna.org.pe/","f":"https://www.acponline.org/about-acp/acp-global-engagement/future-worldwide-meetingsevents-internal-medicine-societies-around-the-world","v":[{"id":"PqS6bTSVtPg","t":"Foro Internacional | XXIV CPMI y SOLAMI","c":"Sociedad Peruana de Medicina Interna"},{"id":"Ma_-280eoNM","t":"Conferencia Magistral | Dr. José Akaki | XXIV CPMI y SOLAMI","c":"Sociedad Peruana de Medicina Interna"},{"id":"XIiejjaEQzc","t":"Simposio Inter societario | XXIV CPMI y SOLAMI","c":"Sociedad Peruana de Medicina Interna"}]},
 {"n":"XLIX Congreso Nacional de Medicina Interna","o":"Colegio de Medicina Interna de México","p":["med"],"e":["Medicina interna"],"c":"Mérida","a":"2026-11-25","b":"2026-11-28","w":"https://suite.cmim.org/event/xlix-congreso-nacional-de-medicina-interna-2/register","f":"https://www.acponline.org/about-acp/acp-global-engagement/future-worldwide-meetingsevents-internal-medicine-societies-around-the-world"},
 {"n":"XLVI Congreso Chileno de Medicina Interna","o":"Sociedad Médica de Santiago","p":["med"],"e":["Medicina interna"],"c":"Santiago","a":"2025-09-10","b":"2025-09-12","w":"https://www.smschile.cl/congreso-2025/inscripciones.html","f":"https://www.intramed.net/content/xlvi-congreso-chileno-de-medicina-interna"},
 {"n":"80.º Congresso Brasileiro de Cardiologia","o":"Sociedade Brasileira de Cardiologia","p":["med"],"e":["Cardiología"],"c":"São Paulo","a":"2025-09-18","b":"2025-09-20","w":"https://www.portal.cardiol.br/","f":"https://www.intramed.net/content/80-congresso-brasileiro-de-cardiologia"},
@@ -325,6 +327,11 @@
 {"n":"18.º Congresso Brasileiro de Alergia e Imunologia Pediátrica y 6.º Simpósio Internacional de Dermatologia Pediátrica","o":"Sociedade Brasileira de Pediatria (SBP)","p":["med"],"e":["Alergia e inmunología","Pediatría","Dermatología pediátrica"],"c":"Rio de Janeiro","a":"2027-04-22","b":"2027-04-24","w":"https://www.sbp.com.br/especiais/eventos/18o-congresso-brasileiro-de-alergia-e-imunologia-pediatrica/","f":"https://www.sbp.com.br/especiais/eventos/","vf":"2026-12-29","tm":{"ej":["Asma grave y pediátrica","Alergia alimentaria y anafilaxia","Errores innatos de la inmunidad","Dermatitis atópica","Genodermatosis"],"u":"https://www.sbp.com.br/wp-content/uploads/2026/11/Programacao-Alergoped-e-Dermaped-2027.pdf","l":"Programa preliminar (PDF)"}},
 {"n":"ECE 2027: 29.º Congreso Europeo de Endocrinología","o":"European Society of Endocrinology (ESE)","p":["med"],"e":["Endocrinología"],"c":"Basilea","a":"2027-05-08","b":"2027-05-11","w":"https://www.ese-hormones.org/education-and-training/european-congress-of-endocrinology/ece-2027/","f":"https://www.ese-hormones.org/education-and-training/european-congress-of-endocrinology/ece-2027/","vf":"2026-12-29"},
 {"n":"ECO 2027: 34.º Congreso Europeo de Obesidad","o":"European Association for the Study of Obesity (EASO)","p":["med","nut"],"e":["Obesidad","Endocrinología","Nutrición clínica"],"c":"Múnich","a":"2027-05-18","b":"2027-05-21","w":"https://www.eco2027.org/","f":"https://www.efad.org/?p=10727","vf":"2026-12-29","x":"Se realiza junto con el congreso mundial de cirugía de la obesidad (IFSO), según la federación europea de dietistas (EFAD)."},
-{"n":"Paralympic Sports Medicine and Science Conference 2027: medicina y ciencias del para deporte","o":"Comité Paralímpico Internacional (IPC) y Comité Paralímpico Japonés (JPC)","p":["med","kin"],"e":["Medicina del deporte","Kinesiología y fisioterapia"],"c":"Tokio","a":"2027-09-05","b":"2027-09-08","w":"https://parasportmedsci2027.tokyo/abstracts/","f":"https://www.paralympic.org/es/news/ipc-abstracts-paralympic-sports-medicine-and-science-conference","vf":"2026-12-29","x":"Se reciben resúmenes hasta el 15 de enero de 2027."}
+{"n":"Paralympic Sports Medicine and Science Conference 2027: medicina y ciencias del para deporte","o":"Comité Paralímpico Internacional (IPC) y Comité Paralímpico Japonés (JPC)","p":["med","kin"],"e":["Medicina del deporte","Kinesiología y fisioterapia"],"c":"Tokio","a":"2027-09-05","b":"2027-09-08","w":"https://parasportmedsci2027.tokyo/abstracts/","f":"https://www.paralympic.org/es/news/ipc-abstracts-paralympic-sports-medicine-and-science-conference","vf":"2026-12-29","x":"Se reciben resúmenes hasta el 15 de enero de 2027."},
+{"n":"18.º CBDor: Congresso Brasileiro de Dor 2027","o":"Sociedade Brasileira para o Estudo da Dor (SBED)","p":["med","odo","enf","kin","nut","vet"],"e":["Medicina del dolor"],"c":"São Paulo","a":"2027-05-26","b":"2027-05-29","w":"https://sbed.org.br/eventos/4/18-cbdor-congresso-brasileiro-de-dor","f":"https://sbed.org.br/eventos/4/18-cbdor-congresso-brasileiro-de-dor","vf":"2026-12-30"},
+{"n":"32.º Congresso SOGESP 2027","o":"Associação de Obstetrícia e Ginecologia do Estado de São Paulo (SOGESP)","p":["med","obs"],"e":["Ginecología y obstetricia"],"c":"São Paulo","a":"2027-08-19","b":"2027-08-21","w":"https://www.sogesp.com.br/congressos/32-congresso-sogesp-2027/","f":"https://www.sogesp.com.br/congressos/32-congresso-sogesp-2027/","vf":"2026-12-30"},
+{"n":"ISPRM 2027: Congreso Mundial de Medicina Física y Rehabilitación","o":"International Society of Physical and Rehabilitation Medicine (ISPRM) y PERDOSRI","p":["med","kin"],"e":["Medicina física y rehabilitación","Kinesiología y fisioterapia"],"c":"Bali","a":"2027-06-12","b":"2027-06-17","w":"https://isprm2027.com/","f":"https://isprm.org/","vf":"2026-12-30"},
+{"n":"ESOC 2027: 13.ª Conferencia de la Organización Europea de Ictus","o":"European Stroke Organisation (ESO)","p":["med"],"e":["Neurología"],"c":"Viena","a":"2027-05-19","b":"2027-05-21","w":"https://eso-stroke.org/esoc2027/","f":"https://eso-stroke.org/wp-content/uploads/ESOC2027-Flyer.pdf","vf":"2026-12-30"},
+{"n":"ECIM 2027: 25.º Congreso Europeo de Medicina Interna","o":"European Federation of Internal Medicine (EFIM)","p":["med"],"e":["Medicina interna"],"c":"París","a":"2027-03-31","b":"2027-04-03","w":"https://ecim2027.org/","f":"https://ecim2027.org/","vf":"2026-12-30"}
 ]
 }
