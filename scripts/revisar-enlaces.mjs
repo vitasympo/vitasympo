@@ -3,9 +3,10 @@
 // Genera informe.json y informe.md. Siempre termina con código 0: el informe avisa, no bloquea.
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { validar } from "./lib/validacion.mjs";
 
-const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opcion = (n, d) => { const a = args.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const base = opcion("salida", "informe");

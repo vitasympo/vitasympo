@@ -89,7 +89,12 @@ const nextDay = (s) => { const d = pd(s); d.setDate(d.getDate() + 1); return `${
 const outlook = (e) => "https://outlook.live.com/calendar/0/deeplink/compose?" + new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", allday: "true", startdt: e.a, enddt: nextDay(e.b).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"), subject: e.n, location: e.c + ", " + e.pais, body: `Organiza: ${e.o}\nSitio oficial: ${enlace(e.w)}\nVisto en VitaSympo` }).toString();
 // Archivo iCalendar (.ics): sirve para Apple Calendar, Outlook de escritorio, Google Calendar y otros.
 const icsTexto = (s) => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
-const icsLinea = (l) => { const out = []; let x = l; while (x.length > 74) { out.push(x.slice(0, 74)); x = " " + x.slice(74); } out.push(x); return out.join("\r\n"); };
+// Las líneas de un .ics miden como máximo 75 bytes (no letras: "ó" ocupa 2). Igual que scripts/lib/ics.mjs.
+const icsLinea = (l) => {
+  const enc = new TextEncoder(); let out = "", n = 0;
+  for (const c of l) { const b = enc.encode(c).length; if (n + b > 75) { out += "\r\n "; n = 1; } out += c; n += b; }
+  return out;
+};
 function ics(lista) {
   const ahora = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
   const ev = lista.map((e) => ["BEGIN:VEVENT", `UID:${gd(e.a)}-${e.i}@vitasympo.github.io`, `DTSTAMP:${ahora}`, `DTSTART;VALUE=DATE:${gd(e.a)}`, `DTEND;VALUE=DATE:${nextDay(e.b)}`, `SUMMARY:${icsTexto(e.n)}`, `LOCATION:${icsTexto(e.c + ", " + e.pais)}`, `DESCRIPTION:${icsTexto(`Organiza: ${e.o}\nSitio oficial: ${enlace(e.w)}\nConfirma fechas en el sitio oficial. Visto en VitaSympo.`)}`, `URL:${enlace(e.w)}`, "END:VEVENT"].map(icsLinea).join("\r\n"));

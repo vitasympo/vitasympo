@@ -3,9 +3,11 @@
 // Uso: node scripts/construir.mjs [--informe=informe.json]
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { validar } from "./lib/validacion.mjs";
+import { plegarLineaIcs } from "./lib/ics.mjs";
 
-const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const salida = path.join(raiz, "_site");
 const SITIO = "https://vitasympo.github.io/vitasympo/";
 const args = process.argv.slice(2);
@@ -59,9 +61,8 @@ fs.writeFileSync(path.join(salida, "index.html"), index);
 const gd = (s) => s.replace(/-/g, "");
 const siguiente = (s) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10).replace(/-/g, ""); };
 const txt = (s) => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
-const plegar = (l) => { const out = []; let x = l; while (x.length > 74) { out.push(x.slice(0, 74)); x = " " + x.slice(74); } out.push(x); return out.join("\r\n"); };
 const sello = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-const vevent = proximos.map((e) => ["BEGIN:VEVENT", `UID:${gd(e.a)}-${e.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 60)}@vitasympo.github.io`, `DTSTAMP:${sello}`, `DTSTART;VALUE=DATE:${gd(e.a)}`, `DTEND;VALUE=DATE:${siguiente(e.b)}`, `SUMMARY:${txt(e.n)}`, `LOCATION:${txt(e.c + ", " + C[e.c][2])}`, `DESCRIPTION:${txt(`Organiza: ${e.o}\nSitio oficial: ${e.w}\nConfirma fechas en el sitio oficial. Visto en VitaSympo.`)}`, `URL:${e.w}`, "END:VEVENT"].map(plegar).join("\r\n"));
+const vevent = proximos.map((e) => ["BEGIN:VEVENT", `UID:${gd(e.a)}-${e.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 60)}@vitasympo.github.io`, `DTSTAMP:${sello}`, `DTSTART;VALUE=DATE:${gd(e.a)}`, `DTEND;VALUE=DATE:${siguiente(e.b)}`, `SUMMARY:${txt(e.n)}`, `LOCATION:${txt(e.c + ", " + C[e.c][2])}`, `DESCRIPTION:${txt(`Organiza: ${e.o}\nSitio oficial: ${e.w}\nConfirma fechas en el sitio oficial. Visto en VitaSympo.`)}`, `URL:${e.w}`, "END:VEVENT"].map((l) => plegarLineaIcs(l)).join("\r\n"));
 fs.writeFileSync(path.join(salida, "calendario.ics"), ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VitaSympo//Congresos//ES", "CALSCALE:GREGORIAN", "X-WR-CALNAME:VitaSympo: congresos de salud", "X-PUBLISHED-TTL:PT12H", ...vevent, "END:VCALENDAR"].join("\r\n") + "\r\n");
 
 // 4. Sitemap con la fecha de la última actualización.
