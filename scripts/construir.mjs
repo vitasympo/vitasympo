@@ -48,7 +48,7 @@ const bloqueJsonld = `<script type="application/ld+json">${JSON.stringify(jsonld
 
 // 2. Lista sin JavaScript (dentro de <noscript>): los próximos congresos con su enlace oficial.
 const fechaLarga = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const listaSinJs = `<ul class="list">${proximos.map((e) => `<li class="ev"><div><h3>${esc(e.n)}</h3><p class="meta">${esc(fechaLarga(e.a))} al ${esc(fechaLarga(e.b))} · ${esc(e.c)}, ${esc(C[e.c][2])} · ${esc(e.o)} · <a href="${esc(e.w)}" rel="noopener noreferrer">Sitio oficial</a></p></div></li>`).join("")}</ul>`;
+const listaSinJs = `<ul class="list">${proximos.map((e) => `<li class="ev"><div><h3>${esc(e.n)}</h3><p class="meta">${esc(fechaLarga(e.a))} al ${esc(fechaLarga(e.b))} · ${esc(e.c)}, ${esc(C[e.c][2])} · ${esc(e.o)}${e.vf ? "" : " · Por confirmar"} · <a href="${esc(e.w)}" rel="noopener noreferrer">Sitio oficial</a></p></div></li>`).join("")}</ul>`;
 
 let index = fs.readFileSync(path.join(salida, "index.html"), "utf8");
 for (const marca of ["<!--DATOS-ESTRUCTURADOS-->", "<!--LISTA-SIN-JS-->"]) if (!index.includes(marca)) { console.error(`Falta la marca ${marca} en index.html`); process.exit(1); }

@@ -29,6 +29,10 @@ servidor.listen(0, async () => {
     await p.waitForSelector(".ev", { timeout: 15000 });
     const n = await p.locator("#list .ev").count();
     comprobar(n > 0, `la lista muestra congresos próximos (${n})`);
+    const crudos = JSON.parse(fs.readFileSync(path.join(raiz, "datos.json"), "utf8")).congresos;
+    const sinVerificar = new Set(crudos.filter((e) => !e.vf).map((e) => e.n));
+    const mal = await p.$$eval("#list .ev", (f, nombres) => f.filter((x) => nombres.includes(x.querySelector("h3").textContent) !== !!x.querySelector(".tag.c")).length, [...sinVerificar]);
+    comprobar(mal === 0, "“Por confirmar” aparece solo en los congresos sin verificar");
     comprobar((await p.locator("#mdots .dot").count()) > 0, "el mapa muestra puntos");
     comprobar((await p.locator("#city option").count()) > 10, "la lista de ciudades se llenó");
     comprobar(/\d/.test(await p.textContent("#upd")), "se muestra la fecha de actualización");
