@@ -45,6 +45,7 @@ servidor.listen(0, async () => {
     const [descarga] = await Promise.all([p.waitForEvent("download"), p.locator("#list .calm[open] button[data-ics]").click()]);
     const ics = fs.readFileSync(await descarga.path(), "utf8");
     comprobar(ics.startsWith("BEGIN:VCALENDAR") && ics.includes("BEGIN:VEVENT"), "se descarga un archivo .ics válido");
+    comprobar(ics.split("\r\n").every((l) => Buffer.byteLength(l) <= 75), "las líneas del .ics respetan el largo máximo");
     // Limpiar filtros restablece profesión y orden
     await p.locator('#profs button[data-k="odo"]').click();
     await p.selectOption("#sort", "dist");
