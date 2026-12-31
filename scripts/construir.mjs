@@ -23,7 +23,7 @@ if (errores.length) {
 
 fs.rmSync(salida, { recursive: true, force: true });
 fs.mkdirSync(salida);
-const ARCHIVOS = ["index.html", "terminos.html", "app.js", "datos.json", "land.txt", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-512.png", ".nojekyll", "sitemap.xml", "fuentes"];
+const ARCHIVOS = ["index.html", "terminos.html", "app.js", "datos.json", "land.txt", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-512.png", "italab.png", ".nojekyll", "sitemap.xml", "fuentes"];
 for (const f of ARCHIVOS) fs.cpSync(path.join(raiz, f), path.join(salida, f), { recursive: true });
 
 const C = datos.ciudades;
